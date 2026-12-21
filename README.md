@@ -1,313 +1,295 @@
-# Custovis – Open-Source-Service-Suite für Helpdesk, ITSM und Außendienst
+# Custovis – Open-Source Service Suite for Helpdesk, ITSM and Field Service
 
 [![CI](https://github.com/coprea71/custovis/actions/workflows/ci.yml/badge.svg)](https://github.com/coprea71/custovis/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/coprea71/custovis)](https://github.com/coprea71/custovis/releases)
-[![Lizenz: AGPL v3](https://img.shields.io/badge/Lizenz-AGPL%20v3-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
-[English](README.en.md) | **Deutsch**
+**English** | [Deutsch](README.de.md)
 
-**Custovis ist eine quelloffene ITSM- und Kundenservice-Suite (AGPLv3) auf Basis von
-Laravel 12.** Sie vereint Shared-Mailbox-Ticketing (wie FreeScout), Self-Service und
-KI-Funktionen (wie Zammad) sowie Incident-, Problem-, Change- und Request-Management
-mit CMDB (wie iTop/GLPI) und eine Techniker-Einsatzplanung in einer Anwendung. Alle
-Funktionen sind kostenlos, es gibt keine Paywall und keine Editionen. Custovis läuft
-auch auf einfachem Webhosting ohne SSH-Zugang: Installation und Updates erfolgen per
-FTP/SFTP und Web-Installer.
+**Custovis is an open-source ITSM and customer service suite (AGPLv3) built on
+Laravel 12.** It combines shared-mailbox ticketing (like FreeScout), self-service and
+AI features (like Zammad), incident, problem, change and request management with a
+CMDB (like iTop/GLPI) and technician dispatching in a single application. Every
+feature is free: no paywall, no editions. Custovis also runs on plain shared hosting
+without SSH access: installation and updates work via FTP/SFTP and a web installer.
 
-![Custovis in Aktion: Ticket beantworten und Einsatz per Drag & Drop einem Techniker zuweisen](.github/screenshots/demo.gif)
+![Custovis in action: replying to a ticket and assigning a job to a technician via drag & drop](.github/screenshots/demo.gif)
 
-## Für wen ist Custovis?
+> **Note:** The user interface is currently available in German only.
 
-- **Kundenservice-Teams**, die E-Mails, WhatsApp-Nachrichten und Anrufe als Tickets
-  in gemeinsamen Postfächern bearbeiten.
-- **IT-Abteilungen und Dienstleister**, die nach ITIL mit Incidents, Problems,
-  Changes, Service Requests, SLAs und einer CMDB arbeiten.
-- **Service-Unternehmen mit Außendienst**, die Techniker-Einsätze planen und vor Ort
-  offline dokumentieren.
-- **Unternehmen mit Datenschutz-Anforderungen**, die eine selbst gehostete Lösung mit
-  2FA, Audit-Log und DSGVO-Werkzeugen brauchen.
+## Who is Custovis for?
 
-## 100 % Open Source, keine Paywall
+- **Customer service teams** handling emails, WhatsApp messages and phone calls as
+  tickets in shared mailboxes.
+- **IT departments and service providers** working along ITIL with incidents,
+  problems, changes, service requests, SLAs and a CMDB.
+- **Service companies with field technicians** who schedule on-site jobs and
+  document them offline.
+- **Organisations with data protection requirements** that need a self-hosted
+  solution with 2FA, audit log and GDPR tooling.
 
-Die meisten vergleichbaren Tools verkaufen Kanäle, KI, Kundenportal oder
-Außendienst als Zusatzmodule. Custovis enthält all das von Anfang an:
+## 100 % open source, no paywall
 
-- unbegrenzt viele Agenten, Tickets und Mailboxen
-- KI-Funktionen über selbst konfigurierte API-Keys, ohne Nachkauf-Kosten beim Hersteller
-- Kundenportal, WhatsApp-Anbindung, externe Ticket-API, GitHub-/GitLab-Issue-Import
-- Techniker-Einsatzplanung mit Offline-App und MCP-Schnittstelle für KI-Telefonassistenten
+Most comparable tools sell channels, AI, customer portal or field service as add-on
+modules. Custovis includes all of it from day one:
 
-## Funktionen im Überblick
+- unlimited agents, tickets and mailboxes
+- AI features using your own API keys, with no extra charges from the vendor
+- customer portal, WhatsApp integration, external ticket API, GitHub/GitLab issue import
+- technician dispatching with an offline app and an MCP interface for AI phone assistants
 
-| Bereich | Funktionen |
+## Features at a glance
+
+| Area | Features |
 |---|---|
-| **Ticket-Kern** | IMAP-Import je Mailbox, Antworten per SMTP über die Mailbox des Teams, E-Mail-Layout und Signatur je Team, automatische Kundenmails (Eingangsbestätigung, Problem behoben, Statuswechsel), interne Notizen, Textbausteine, Tags, Tickets zusammenführen, Spamfilter je Team, Filter für HTTP-Fehlermails, Collision Detection in Echtzeit |
-| **Kanäle** | E-Mail, WhatsApp Business (Meta Cloud API), REST-API mit teamverwalteten API-Keys, GitHub-/GitLab-Issues, Telefon über MCP |
-| **ITIL** | Incident, Problem, Change mit CAB-Freigabe, Service Requests aus dem Service-Katalog, SLA-Engine mit Geschäftszeiten und Kunden-SLAs, CMDB |
-| **KI-Layer** | Austauschbare Provider (OpenAI, Anthropic, Ollama, eigener Endpunkt), Zusammenfassung, Antwortvorschlag, Triage, ähnliche Tickets, Budgets je Team, optionale PII-Schwärzung |
-| **Dashboards** | Management-Dashboard über alle Teams, Team-Dashboards mit Auslastung und SLA-Verletzungen, stündliche Snapshots |
-| **Wissensdatenbank** | Kategorien-Baum, versionierte Markdown-Artikel mit Diff und Rollback, Volltextsuche, Feedback, Verknüpfung mit Tickets |
-| **Team-Chat** | Team-, Firmen- und Ticket-Kanäle, Direktnachrichten, Ungelesen-Zähler, Echtzeit über Laravel Reverb |
-| **Kundenportal** | Eigene Tickets mit Status-Timeline, Anfragen aus dem Service-Katalog, öffentliche Hilfe-Artikel, Passwort-Reset |
-| **Außendienst** | Technikerverwaltung (Skills, Schichten, Abwesenheiten), Dispatcher-Board mit Drag & Drop und Zuweisungsvorschlag, Routing über selbst gehostetes OSRM/Nominatim, Offline-PWA mit Checklisten, Unterschrift und Lieferschein-PDF |
-| **ERP-Anbindung** | Kundendaten aus Odoo oder Shopware 6 live in der Ticket-Sidebar, ohne Datenimport |
-| **Zeiterfassung & Rechnungen** | Zeit am Ticket buchen (Timer), Einzel- und Sammelrechnungen, E-Rechnung als ZUGFeRD-PDF und XRechnung-XML, GoBD-konforme Nummern und Storno |
-| **Administration** | Nutzer, Teams, Rollen und Berechtigungen, Kundenverwaltung, Modulverwaltung je Rolle/Nutzer, Themes, Schema-Updates ohne Shell, verschlüsselte Datensicherung (Download, Rücksicherung, täglich per Cron) |
-| **Compliance** | 2FA-Pflicht, Passkeys, Audit-Log, verschlüsselte Zugangsdaten, DSGVO-Auskunft und -Anonymisierung, Aufbewahrungsfristen |
+| **Ticket core** | IMAP import per mailbox, replies via SMTP through the team's mailbox, email layout and signature per team, internal notes, canned responses, tags, ticket merging, spam filter per team, HTTP error mail filter, real-time collision detection |
+| **Channels** | Email, WhatsApp Business (Meta Cloud API), REST API with team-managed API keys, GitHub/GitLab issues, phone via MCP |
+| **ITIL** | Incident, problem, change with CAB approval, service requests from the service catalogue, SLA engine with business hours and customer SLAs, CMDB |
+| **AI layer** | Swappable providers (OpenAI, Anthropic, Ollama, custom endpoint), summaries, reply suggestions, triage, similar tickets, budgets per team, optional PII redaction |
+| **Dashboards** | Management dashboard across all teams, team dashboards with workload and SLA breaches, hourly snapshots |
+| **Knowledge base** | Category tree, versioned Markdown articles with diff and rollback, full-text search, feedback, links to tickets |
+| **Team chat** | Team, company and ticket channels, direct messages, unread counters, real time via Laravel Reverb |
+| **Customer portal** | Own tickets with status timeline, requests from the service catalogue, public help articles, password reset |
+| **Field service** | Technician management (skills, shifts, absences), dispatcher board with drag & drop and assignment suggestions, routing via self-hosted OSRM/Nominatim, offline PWA with checklists, signature and delivery note PDF |
+| **ERP integration** | Customer data from Odoo or Shopware 6 live in the ticket sidebar, without importing data |
+| **Time tracking & invoicing** | Book time on tickets (timer), single and collective invoices, e-invoices as ZUGFeRD PDF and XRechnung XML, GoBD-compliant numbering and cancellation |
+| **Administration** | Users, teams, roles and permissions, customer management, module management per role/user, themes, schema updates without a shell |
+| **Compliance** | Mandatory 2FA, passkeys, audit log, encrypted credentials, GDPR data export and anonymisation, retention periods |
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/screenshots/dispatch.webp" alt="Einsatzplanung mit Karte und Drag & Drop"><br><sub>Einsatzplanung mit Karte und Drag & Drop</sub></td>
-    <td width="50%"><img src=".github/screenshots/management-dashboard.webp" alt="Management-Dashboard über alle Teams"><br><sub>Management-Dashboard über alle Teams</sub></td>
+    <td width="50%"><img src=".github/screenshots/dispatch.webp" alt="Dispatcher board with map and drag & drop"><br><sub>Dispatcher board with map and drag & drop</sub></td>
+    <td width="50%"><img src=".github/screenshots/management-dashboard.webp" alt="Management dashboard across all teams"><br><sub>Management dashboard across all teams</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src=".github/screenshots/knowledge-base.webp" alt="Wissensdatenbank"><br><sub>Wissensdatenbank</sub></td>
-    <td width="50%"><img src=".github/screenshots/portal.webp" alt="Kundenportal"><br><sub>Kundenportal</sub></td>
+    <td width="50%"><img src=".github/screenshots/knowledge-base.webp" alt="Knowledge base"><br><sub>Knowledge base</sub></td>
+    <td width="50%"><img src=".github/screenshots/portal.webp" alt="Customer portal"><br><sub>Customer portal</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src=".github/screenshots/field-app.webp" alt="Offlinefähige Techniker-App" width="260"><br><sub>Offlinefähige Techniker-App</sub></td>
+    <td colspan="2" align="center"><img src=".github/screenshots/field-app.webp" alt="Offline-capable technician app" width="260"><br><sub>Offline-capable technician app</sub></td>
   </tr>
 </table>
 
-## Funktionsbeschreibung
+## Feature details
 
-### Ticketsystem und Agenten-Arbeitsplatz
+### Ticketing and agent workspace
 
-Custovis ruft beliebig viele Postfächer per IMAP ab und macht aus jeder neuen
-E-Mail ein Ticket. Antworten werden per SMTP über die Mailbox des Tickets verschickt
-und landen im selben Verlauf. Der Arbeitsplatz unter `/agent` zeigt Ticketliste und Ticket
-nebeneinander:
+Custovis polls any number of mailboxes via IMAP and turns every new email into a
+ticket. Replies are sent via SMTP through the ticket's mailbox and appear in the same
+thread. The workspace at `/agent` shows the ticket list and the ticket side by side:
 
-- öffentliche Antwort oder interne Notiz, Textbausteine je Team, Tags
-- E-Mail-Layout je Team: Team-Admins legen Farbe, Schrift, Logo, Kopfzeile,
-  Signatur und Fußzeile mit Platzhaltern fest, mit Live-Vorschau und
-  Mailvorschau im Modal (Desktop/Mobil); Versand mit Nur-Text-Fassung
-- Platzhalter wie `{agent_name}` oder `{ticket_id}` auch im Text einzelner
-  Antworten; sie werden beim Senden ersetzt
-- Kurzer Hinweis „Daten gespeichert“ bzw. Fehlermeldung nach jedem Speichern
-- REST-API zum Anlegen von Tickets und Abfragen ihres Status; Kundenmails zu
-  API-Tickets über eine je API-Key wählbare Mailbox
-- Automatische Kundenmails mit anpassbaren Texten je Team: Eingangsbestätigung
-  bei neuen Mail-Tickets, „Problem behoben“ beim Schließen und optional eine
-  Mail bei jedem Statuswechsel; abschaltbar je Kunde und je Ticket; zentral
-  durch Administratoren verwaltbar, Zugriff für Team-Admins je Team schaltbar
-- Kontaktdaten und interne Notizen des Kunden per Info-Knopf in der Seitenleiste;
-  fehlende Angaben lassen sich dort in einem Dialog hinterlegen
-- Tickets derselben E-Mail-Adresse landen automatisch beim selben Kunden – über alle
-  Kanäle, unabhängig von Groß-/Kleinschreibung, auch rückwirkend beim Anlegen des Kunden
-  oder Ändern seiner Adresse
-- Ticketliste kombiniert filterbar nach Zuweisung (Alle, Mir zugewiesen) und Status
-- Status (Offen, In Bearbeitung, Wartend, Geschlossen), Priorität, Team und Bearbeiter
-  direkt in der Seitenleiste ändern (wird sofort gespeichert)
-- optional je Team (vom Team-Admin eingeschaltet): unzugewiesene Tickets gehen beim
-  Öffnen automatisch an das Teammitglied, das sie ansieht
-- als wichtig oder dringend markierte E-Mails (X-Priority, Importance) setzen die
-  Ticket-Priorität automatisch; ein Farbstreifen zeigt sie in der Liste, Notfälle sind
-  rot umrahmt und mit Warnsymbol markiert
-- Tickets für telefonische oder persönliche Anfragen manuell anlegen
-- Spamfilter: Mail-Tickets per Klick als Spam markieren und dabei die Absenderadresse
-  oder die ganze Domain für das Team sperren; künftige Mails landen im Spam-Ordner der
-  Administration, lassen sich dort freigeben und werden nach 30 Tagen gelöscht
-- Doppelte Tickets in der Ticketliste zusammenführen: Nachrichten, Anhänge und
-  Zeiteinträge wandern ins Zielticket, Kundenantworten auf alte Tickets landen dort
-- Filter für HTTP-Fehlermails (4xx/5xx) je Team: Fehlermeldungen von Webanwendungen
-  oder Monitoring werden zu Tickets, ohne dass der Absender eine automatische Mail oder
-  Agenten-Antwort erhält; Auswertung nach Statuscode im Team- und Management-Dashboard
-- Filter wie „Mir zugewiesen“, die Einstellungen von Filter und Sortierung bleiben je
-  Nutzer gespeichert; Agenten sehen nur Tickets ihrer Teams
-- Collision Detection: In Echtzeit ist sichtbar, wer ein Ticket gerade bearbeitet
+- public reply or internal note, canned responses per team, tags
+- email layout per team: team admins set colour, font, logo, a signature with
+  placeholders and a footer, with live preview; emails include a plain-text version
+- customer contact details and internal notes via an info button in the sidebar;
+  missing details can be added right there
+- tickets from the same email address are automatically assigned to the same
+  customer – across all channels, case-insensitive, and retroactively when the
+  customer is created or their address changes
+- change status, priority, team and assignee directly in the sidebar
+- optional per team (switched on by the team admin): unassigned tickets are assigned
+  automatically to the team member who opens them
+- emails flagged as important or urgent (X-Priority, Importance) set the ticket
+  priority automatically; a colour bar shows it in the list, emergencies are framed
+  in red and marked with a warning icon
+- create tickets manually for phone or walk-in requests
+- spam filter: mark email tickets as spam with one click and block the sender address
+  or the whole domain for the team; future emails go to the spam folder in the
+  administration area, can be released from there and are deleted after 30 days
+- merge duplicate tickets from the ticket list: messages, attachments and time entries
+  move to the target ticket, customer replies to old tickets land there
+- HTTP error mail filter (4xx/5xx) per team: error reports from web applications or
+  monitoring become tickets without the sender receiving an automatic mail or agent
+  reply; evaluation by status code in the team and management dashboards
+- filters such as "Assigned to me"; filter and sort settings are saved per user;
+  agents only see tickets of their own teams
+- collision detection: see in real time who is currently working on a ticket
 
-### Kanäle und Schnittstellen
+### Channels and interfaces
 
-- **WhatsApp Business** über die Meta Cloud API: Ein Chat entspricht einem Ticket,
-  inklusive 24-Stunden-Regel und genehmigter Vorlagen.
-- **REST-API** (`POST /api/v1/tickets`) mit API-Keys, die jedes Team selbst verwaltet.
-- **GitHub-/GitLab-Issues** werden per Webhook oder regelmäßiger Abfrage als Tickets
-  importiert, auch aus selbst betriebenen GitLab-Instanzen.
-- **MCP-Schnittstelle** (`POST /mcp`) für KI-Telefonassistenten: Tickets anlegen und
-  suchen, Status abfragen, Gesprächsnotizen ergänzen, freigegebene Hilfe-Artikel
-  durchsuchen.
+- **WhatsApp Business** via the Meta Cloud API: one chat equals one ticket,
+  including the 24-hour rule and approved templates.
+- **REST API** (`POST /api/v1/tickets`) with API keys managed by each team.
+- **GitHub/GitLab issues** are imported as tickets via webhook or periodic polling,
+  including self-hosted GitLab instances.
+- **MCP interface** (`POST /mcp`) for AI phone assistants: create and search tickets,
+  query status, add call notes, search approved help articles.
 
-### ITIL-Prozesse
+### ITIL processes
 
-Neben einfachen Tickets kennt Custovis die ITIL-Typen Incident (Auswirkung und
-Dringlichkeit), Problem (Ursache), Change (Typ, Risiko, Zeitfenster) und Service
-Request. Jeder Typ hat einen festen Lebenszyklus. Changes durchlaufen eine
-CAB-Freigabe mit eigenem Freigabe-Eingang. Die SLA-Engine berechnet Fristen in den
-Geschäftszeiten des Teams und meldet Verletzungen; vertragliche SLAs einzelner Kunden
-haben Vorrang vor der Team-SLA. Service Requests entstehen aus
-einem Service-Katalog, Configuration Items aus der CMDB lassen sich Tickets zuordnen.
+Besides simple tickets, Custovis supports the ITIL types incident (impact and
+urgency), problem (root cause), change (type, risk, time window) and service request.
+Each type has a fixed lifecycle. Changes go through CAB approval with a dedicated
+approval inbox. The SLA engine calculates deadlines within the team's business hours
+and reports breaches; contractual SLAs of individual customers take precedence over
+the team SLA. Service requests are created from a service catalogue, and
+configuration items from the CMDB can be linked to tickets.
 
-### KI-Assistenz
+### AI assistance
 
-KI-Funktionen laufen mit eigenen API-Keys bei OpenAI, Anthropic, einer lokalen
-Ollama-Instanz oder einem eigenen Endpunkt. Custovis fasst Tickets zusammen,
-schlägt Antworten vor, ordnet neue Tickets automatisch zu und findet ähnliche
-Tickets. Pro Team lassen sich Provider und Budget festlegen, personenbezogene Daten
-können vor dem Versand geschwärzt werden.
+AI features run with your own API keys at OpenAI, Anthropic, a local Ollama instance
+or a custom endpoint. Custovis summarises tickets, suggests replies, routes new
+tickets automatically and finds similar tickets. Provider and budget can be set per
+team, and personal data can be redacted before it is sent.
 
-### Wissensdatenbank und Kundenportal
+### Knowledge base and customer portal
 
-Hilfe-Artikel werden in Markdown geschrieben, versioniert (mit Diff und Rollback)
-und als intern oder öffentlich markiert. Agenten fügen Artikel direkt in Antworten
-ein oder legen neue Artikel per Dialog direkt aus dem Ticket an. Kunden melden sich im Portal unter `/portal` an, sehen nur ihre eigenen Tickets
-mit Status-Verlauf, stellen neue Anfragen aus dem Service-Katalog und durchsuchen die
-öffentlichen Hilfe-Artikel.
+Help articles are written in Markdown, versioned (with diff and rollback) and marked
+as internal or public. Agents insert articles directly into replies. Customers sign in
+to the portal at `/portal`, see only their own tickets with status history, submit new
+requests from the service catalogue and search the public help articles.
 
-### Zeiterfassung und Rechnungen
+### Time tracking and invoicing
 
-Agenten buchen ihren Aufwand direkt im Ticket, manuell oder per Start/Stopp-Timer, und
-markieren ihn als abrechenbar oder intern. Team-Admins rechnen die offenen Zeiten ab:
-als Einzelrechnung je Kunde oder als Sammelrechnung für einen Zeitraum, mit einer Position
-je Ticket. Jede Rechnung ist eine E-Rechnung nach EN 16931 und geht per E-Mail als
-ZUGFeRD-PDF (PDF/A-3, Profil EN 16931) und als XRechnung-3.0-XML an den Kunden.
+Agents book their time directly on the ticket, manually or with a start/stop timer,
+and mark it as billable or internal. Team admins invoice the open time entries: as a
+single invoice per customer or as a collective invoice for a period, with one line
+item per ticket. Every invoice is an e-invoice according to EN 16931 and is emailed
+to the customer as a ZUGFeRD PDF (PDF/A-3, EN 16931 profile) and as XRechnung 3.0 XML.
 
-- fortlaufende Rechnungsnummern je Jahr, ausgestellte Rechnungen sind unveränderbar,
-  Korrekturen laufen über eine Stornorechnung (GoBD)
-- Kleinunternehmerregelung (§ 19 UStG), Leitweg-ID für öffentliche Auftraggeber
-- offene Posten, Zahlungseingang und überfällige Rechnungen im Blick
+- consecutive invoice numbers per year; issued invoices are immutable, corrections
+  are made via a cancellation invoice (GoBD)
+- German small business regulation (§ 19 UStG), Leitweg-ID for public-sector clients
+- keep track of open items, incoming payments and overdue invoices
 
-### Team-Chat und Dashboards
+### Team chat and dashboards
 
-Der interne Chat bietet Team-, Firmen- und Ticket-Kanäle sowie Direktnachrichten in
-Echtzeit. Das Management-Dashboard zeigt Kennzahlen über alle Teams, die
-Team-Dashboards Auslastung, offene Tickets und SLA-Verletzungen des eigenen Teams.
+The internal chat offers team, company and ticket channels as well as direct messages
+in real time. The management dashboard shows key figures across all teams; team
+dashboards show workload, open tickets and SLA breaches of the own team.
 
-### Außendienst und Einsatzplanung
+### Field service and dispatching
 
-Disponenten planen Einsätze auf einem Board mit Karte per Drag & Drop. Eine
-Zuweisungs-Engine schlägt passende Techniker nach Skill, Team, Entfernung und
-Verfügbarkeit vor. Techniker arbeiten mit der offlinefähigen Web-App unter `/field`:
-Checklisten abhaken, Material und Warenauslieferungen erfassen, die Unterschrift des
-Kunden einholen und einen Lieferschein als PDF am Ticket ablegen. Sobald wieder Netz
-da ist, wird automatisch synchronisiert.
+Dispatchers plan jobs on a board with a map using drag & drop. An assignment engine
+suggests suitable technicians by skill, team, distance and availability. Technicians
+use the offline-capable web app at `/field`: tick off checklists, record materials
+and deliveries, capture the customer's signature and attach a delivery note PDF to
+the ticket. Data syncs automatically as soon as a connection is available again.
 
-### Administration und Betrieb
+### Administration and operations
 
-- Nutzer, Teams und Rollen mit fein steuerbaren Berechtigungen; neue Nutzer setzen
-  ihr Passwort selbst über einen Einladungslink.
-- Kundenverwaltung mit Telefon, Mobil, Adresse, internen Notizen, Portal-Zugang und
-  Einladungslink.
-- Modulverwaltung: Funktionsbereiche global abschalten oder nur für bestimmte Rollen
-  oder Nutzer freigeben.
-- Wählbare und erweiterbare Farb-Themes.
-- Eine Installation kann unter mehreren Domains laufen (`APP_HOSTS`).
-- Datenbank-Updates per Klick unter **Administration → System**, ohne Shell-Zugriff.
-- Eingebaute Hilfe unter `/agent/help` mit Schritt-für-Schritt-Anleitungen zu allen
-  Funktionen, gefiltert nach Rechten und freigeschalteten Modulen; Kunden finden eine
-  eigene Hilfe unter `/portal/help`.
+- Users, teams and roles with fine-grained permissions; new users set their own
+  password via an invitation link.
+- Customer management with phone, mobile, address, internal notes, portal access
+  and invitation link.
+- Module management: disable feature areas globally or enable them only for specific
+  roles or users.
+- Selectable and extensible colour themes.
+- One installation can run under several domains (`APP_HOSTS`).
+- Database updates with one click under **Administration → System**, without shell
+  access.
+- Built-in help at `/agent/help` with step-by-step guides for all features, filtered
+  by permissions and enabled modules; customers find their own help at `/portal/help`.
 
-### Sicherheit und Datenschutz
+### Security and privacy
 
-Zwei-Faktor-Authentifizierung ist für Agenten und Admins Pflicht, Passkeys werden
-unterstützt. Sicherheitsrelevante Änderungen landen im Audit-Log, Zugangsdaten
-externer Systeme werden verschlüsselt gespeichert. Server-URLs externer Systeme
-dürfen nicht auf interne Adressen zeigen (SSRF-Schutz). Security-Header (HSTS,
-Clickjacking-Schutz, nosniff, Referrer- und Permissions-Policy) sind gesetzt. Für die DSGVO gibt es Auskunft und
-Anonymisierung je Kunde sowie konfigurierbare Aufbewahrungsfristen.
+Two-factor authentication is mandatory for agents and admins, passkeys are supported.
+Security-relevant changes are recorded in the audit log, credentials for external
+systems are stored encrypted. Server URLs of external systems must not point to
+internal addresses (SSRF protection). Security headers (HSTS, clickjacking
+protection, nosniff, referrer and permissions policy) are set. For the GDPR there is data export and
+anonymisation per customer as well as configurable retention periods.
 
-## Tech-Stack
+## Tech stack
 
 - Laravel 12, PHP 8.2+, MySQL/MariaDB
-- Auth: Laravel Fortify und Sanctum mit getrennten Guards (`web`, `customer`, `sanctum`), TOTP-2FA
-- Rechte: `spatie/laravel-permission` und ein eigenes Team-Modell
-- Frontend: Livewire, Blade und Alpine.js, Tailwind über Vite (kein CDN, kein Filament)
-- Echtzeit: Laravel Reverb, optional – ohne Reverb-Server (z. B. Webhosting ohne Shell)
-  aktualisieren sich Team-Chat und Kollisionserkennung per Polling; Queues: Datenbank-Treiber (cron-tauglich), Redis optional
-- MCP: offizielles `laravel/mcp` (Streamable HTTP)
-- E-Rechnung: `horstoeko/zugferd` (XRechnung/ZUGFeRD), PDF über `barryvdh/laravel-dompdf`
+- Auth: Laravel Fortify and Sanctum with separate guards (`web`, `customer`, `sanctum`), TOTP 2FA
+- Permissions: `spatie/laravel-permission` and a custom team model
+- Frontend: Livewire, Blade and Alpine.js, Tailwind via Vite (no CDN, no Filament)
+- Real time: Laravel Reverb, optional – without a Reverb server (e.g. shared hosting
+  without a shell) team chat and collision detection update via polling; queues: database driver (cron-friendly), Redis optional
+- MCP: official `laravel/mcp` (Streamable HTTP)
+- E-invoicing: `horstoeko/zugferd` (XRechnung/ZUGFeRD), PDF via `barryvdh/laravel-dompdf`
 
 ## Installation
 
-Auf den Zielservern besteht in der Regel kein SSH-Zugriff. Deshalb gibt es zwei Wege:
+Target servers usually have no SSH access, so there are two ways to install:
 
-### 1. Web-Installer (FTP/SFTP)
+### 1. Web installer (FTP/SFTP)
 
-1. Das Release-Archiv `custovis-vX.Y.Z.zip` von der
-   [Releases-Seite](https://github.com/coprea71/custovis/releases) laden. Es enthält `vendor/` und die gebauten
-   Frontend-Assets.
-2. Das Archiv per FTP/SFTP hochladen und den Webserver auf das Verzeichnis `public/`
-   zeigen lassen. Lässt der Hoster das nicht zu, darf die Domain auch auf den
-   Projektordner zeigen – die `.htaccess` im Projektordner leitet dann alles nach
-   `public/` weiter.
-3. `https://ihre-domain/install` aufrufen, Datenbank-Zugang und ersten Administrator
-   eintragen, optional Demo-Daten anlegen.
-4. Danach ist der Installer dauerhaft gesperrt (`storage/installed.lock`). Er öffnet
-   sich auch nie auf einem System, das bereits Benutzer hat.
-5. Soll dieselbe Installation unter weiteren Domains erreichbar sein, diese in der
-   `.env` als `APP_HOSTS=support.example.org,support.example.net` eintragen (`APP_URL`
-   bleibt die Hauptdomain für Canonical-Links, E-Mails und Konsole). Andere Hosts
-   werden abgewiesen. Passkeys gelten technisch nur für die Domain, auf der sie
-   angelegt wurden.
+1. Download the release archive `custovis-vX.Y.Z.zip` from the
+   [releases page](https://github.com/coprea71/custovis/releases). It contains `vendor/`
+   and the built frontend assets.
+2. Upload the archive via FTP/SFTP and point the web server to the `public/`
+   directory. If your host does not allow this, the domain may also point to the
+   project folder – the `.htaccess` in the project folder then forwards everything
+   to `public/`.
+3. Open `https://your-domain/install`, enter the database credentials and the first
+   administrator, optionally create demo data.
+4. Afterwards the installer is locked permanently (`storage/installed.lock`). It also
+   never opens on a system that already has users.
+5. To make the same installation available under additional domains, add them to
+   `.env` as `APP_HOSTS=support.example.org,support.example.net` (`APP_URL` stays the
+   main domain for canonical links, emails and the console). Other hosts are
+   rejected. Passkeys technically only work on the domain they were created on.
 
-### 2. Kommandozeile
+### 2. Command line
 
 ```bash
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build
-cp .env.example .env        # Datenbank-Zugang eintragen
+cp .env.example .env        # enter database credentials
 php artisan key:generate
 php artisan custovis:install  # optional: --demo
 ```
 
-### Nach der Installation
+### After installation
 
-- **Cronjob:** einmal pro Minute `php artisan schedule:run` (Mailabruf, SLA-Prüfung,
-  Dashboards, Aufbewahrungsfristen).
-- **Queue-Worker:** `php artisan queue:work --queue=default,mail-fetch,mail-send,git-sync,ai-processing,whatsapp,notifications,field-sync`.
-  Ohne dauerhaften Prozess geht auch ein Cronjob mit `queue:work --stop-when-empty`.
-- **Nur Web-Cron möglich (kein Shell-Cronjob):** Unter **Administration → System → Web-Cron**
-  eine geheime URL erzeugen und minütlich aufrufen lassen. Sie ersetzt Cronjob und Queue-Worker.
-  Läuft der Cron seltener, ruft das Öffnen der Ticketliste Postfächer ab, die seit mehr als
-  5 Minuten nicht abgerufen wurden (höchstens alle 5 Minuten je Postfach).
-- **Zeitzone:** `APP_TIMEZONE` in der `.env` (Standard `Europe/Berlin`). Geschäftszeiten,
-  SLA-Fristen und Einsatztermine gelten in dieser Zeitzone.
-- **Zwei-Faktor-Authentifizierung** ist für Agenten und Admins in Produktion Pflicht.
-  Sie wird beim ersten Login eingerichtet.
-- **Updates:** neue Version per FTP hochladen, dann unter **Administration → System**
-  die ausstehenden Migrationen ausführen.
+- **Cron job:** run `php artisan schedule:run` once per minute (mail polling, SLA
+  checks, dashboards, retention periods).
+- **Queue worker:** `php artisan queue:work --queue=default,mail-fetch,mail-send,git-sync,ai-processing,whatsapp,notifications,field-sync`.
+  Without a long-running process, a cron job with `queue:work --stop-when-empty` works too.
+- **Web cron only (no shell cron job):** under **Administration → System → Web-Cron**
+  generate a secret URL and have it called every minute. It replaces both cron job
+  and queue worker.
+- **Timezone:** `APP_TIMEZONE` in `.env` (default `Europe/Berlin`). Business hours,
+  SLA deadlines and appointments use this timezone.
+- **Two-factor authentication** is mandatory for agents and admins in production.
+  It is set up on first login.
+- **Updates:** upload the new version via FTP, then run the pending migrations under
+  **Administration → System**.
 
-### Lokale Entwicklung
+### Local development
 
 ```bash
 composer install && npm install && npm run build
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed
-php artisan db:seed --class=DemoSeeder   # Demo-Konten, Passwort: demo-passwort
+php artisan db:seed --class=DemoSeeder   # demo accounts, password: demo-passwort
 php artisan test
 ```
 
-## Weitere Dokumentation
+## Further documentation
 
-- [Änderungsprotokoll](CHANGELOG.md)
+- [Changelog](CHANGELOG.md) (German)
 
-## Lizenz
+## License
 
 Copyright (C) 2026 Dirk Eichner
 
-Custovis steht unter der [GNU Affero General Public License v3.0](LICENSE)
-(`AGPL-3.0-only`). Die AGPLv3 schließt die SaaS-Lücke und schützt den
-Open-Source-Charakter dauerhaft:
+Custovis is licensed under the [GNU Affero General Public License v3.0](LICENSE)
+(`AGPL-3.0-only`). The AGPLv3 closes the SaaS loophole and permanently protects the
+open-source nature of the project:
 
-- Sie dürfen Custovis kostenlos nutzen, verändern und weitergeben – auch kommerziell.
-- Wer eine veränderte Version weitergibt **oder Nutzern über ein Netzwerk
-  bereitstellt** (z. B. als gehosteten Dienst), muss deren vollständigen Quellcode
-  ebenfalls unter der AGPLv3 zugänglich machen.
-- Die Software wird ohne jegliche Gewährleistung bereitgestellt.
+- You may use, modify and distribute Custovis free of charge – including commercially.
+- Anyone who distributes a modified version **or makes it available to users over a
+  network** (e.g. as a hosted service) must also make its complete source code
+  available under the AGPLv3.
+- The software is provided without any warranty.
 
-Maßgeblich ist allein der Lizenztext in der Datei [LICENSE](LICENSE).
+Only the license text in the [LICENSE](LICENSE) file is legally binding.
 
-## Kontakt
+## Contact
 
-- Fehler und Wünsche: [GitHub-Issues](https://github.com/coprea71/custovis/issues)
-- Sonstige Anfragen: [support@fahrklar.net](mailto:support@fahrklar.net)
+- Bugs and feature requests: [GitHub issues](https://github.com/coprea71/custovis/issues)
+- Other enquiries: [support@fahrklar.net](mailto:support@fahrklar.net)
 
-## Sicherheit
+## Security
 
-Siehe [SECURITY.md](SECURITY.md).
+See [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
