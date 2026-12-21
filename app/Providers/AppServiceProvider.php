@@ -16,6 +16,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Mcp\Server\Registrar as McpRegistrar;
+use Laravel\Passport\Passport;
 use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +29,19 @@ class AppServiceProvider extends ServiceProvider
     {
         // Scoped: module switches are read once per request, never across requests.
         $this->app->scoped(ModuleAccess::class);
+
+        // Must run in register(), not boot(): PassportServiceProvider reads
+        // this flag in its own boot() to decide whether to register the
+        // /oauth/device* routes at all, and provider boot() order between
+        // packages and the app is not guaranteed — register() always runs
+        // for every provider before any provider's boot() does.
+        Passport::$deviceCodeGrantEnabled = false;
+
+        // Ebenfalls hier, nicht in boot(): PassportServiceProvider liest
+        // config('passport.middleware') beim Registrieren seiner eigenen
+        // Routen, selbst in seinem boot() — register() läuft garantiert vor
+        // jedem boot(), unabhängig von der Provider-Reihenfolge.
+        config(['passport.middleware' => [EnsureUserIsActive::class, EnsureTwoFactorIsConfirmed::class]]);
     }
 
     /**
@@ -67,5 +82,22 @@ class AppServiceProvider extends ServiceProvider
         foreach (AiSetting::PROVIDERS as $provider) {
             RateLimiter::for("ai-{$provider}", fn () => Limit::perMinute(20));
         }
+
+        // OAuth-Anmeldung bestehender Nutzerkonten am MCP-Server (/mcp/user):
+        // nur Authorization-Code mit PKCE, kurze Lebensdauer, keine
+        // Geräte-/Passwort-/Client-Credentials-Flows. Scopes sind fein
+        // benannt wie Spatie-Permissions; die Tools prüfen zusätzlich die
+        // Permission selbst (Defense-in-Depth), Scopes allein entscheiden
+        // nichts über Datenzugriff.
+        Passport::tokensCan([
+            McpRegistrar::OAUTH_SCOPE => 'Custovis-MCP-Server nutzen',
+            'mcp:knowledgebase.read' => 'Wissensdatenbank durchsuchen',
+        ]);
+        Passport::tokensExpireIn(now()->addHour());
+        Passport::refreshTokensExpireIn(now()->addDays(14));
+
+        // Eigene Consent-Seite im Custovis-Design statt Passports generischer
+        // Vorlage (resources/views/passport/authorize.blade.php).
+        Passport::authorizationView('passport.authorize');
     }
 }

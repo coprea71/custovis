@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountConnectedAppController;
 use App\Http\Controllers\AccountNotificationController;
 use App\Http\Controllers\AccountSecurityController;
 use App\Http\Controllers\InstallController;
@@ -29,6 +30,10 @@ Route::get('/account/security', AccountSecurityController::class)
 Route::put('/account/notifications', AccountNotificationController::class)
     ->middleware('auth:web')
     ->name('account.notifications');
+
+Route::delete('/account/connected-apps/{client}', AccountConnectedAppController::class)
+    ->middleware('auth:web')
+    ->name('account.connected-apps.revoke');
 
 Route::get('/themes/{theme:slug}/preview', ThemePreviewController::class)
     ->middleware('auth:web')

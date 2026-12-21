@@ -10,10 +10,18 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use Laravel\Sanctum\HasApiTokens;
+use Laravel\Passport\Contracts\OAuthenticatable;
+use Laravel\Passport\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+/**
+ * Uses Passport's HasApiTokens (OAuth, MCP-Nutzeranmeldung), nicht Sanctum's:
+ * beide definieren tokenCan()/withAccessToken() usw., ApiClient bleibt bei
+ * Sanctum. $user->tokens() liefert deshalb OAuth-Zugriffstokens, nicht
+ * Personal-Access-Tokens — UserAdministration::setActive() widerruft darüber
+ * bei Deaktivierung konsequent auch laufende MCP-OAuth-Sitzungen.
+ */
+class User extends Authenticatable implements OAuthenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;

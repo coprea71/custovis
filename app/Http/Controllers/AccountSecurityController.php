@@ -20,6 +20,7 @@ class AccountSecurityController extends Controller
             'user' => $user,
             'mandatory' => TwoFactorRequirement::mandatory(),
             'pendingConfirmation' => $user->two_factor_secret !== null && $user->two_factor_confirmed_at === null,
+            'connectedApps' => $user->tokens()->where('revoked', false)->with('client')->get()->groupBy('client_id'),
         ]);
     }
 }

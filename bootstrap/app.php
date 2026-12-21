@@ -10,6 +10,7 @@ use App\Http\Middleware\ScopePasskeysToRequestHost;
 use App\Http\Middleware\ScopeTicketsToCustomer;
 use App\Http\Middleware\SetSecurityHeaders;
 use App\Mcp\Servers\CustovisServer;
+use App\Mcp\Servers\CustovisUserServer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +18,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Support\Facades\Route;
 use Laravel\Mcp\Facades\Mcp;
+use Laravel\Mcp\Server\Registrar as McpRegistrar;
+use Laravel\Passport\Http\Middleware\CheckToken;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -60,7 +63,25 @@ return Application::configure(basePath: dirname(__DIR__))
                 Mcp::web('/mcp', CustovisServer::class)
                     ->middleware(['auth:sanctum', CheckAbilities::class.':mcp.tools.use', 'throttle:mcp']);
                 Route::get('/mcp/health', McpHealthController::class)->middleware('throttle:mcp-health');
+
+                // OAuth-Anmeldung bestehender Nutzerkonten (14.md): eigener
+                // Server statt Erweiterung von /mcp, damit Team-API-Key- und
+                // Nutzer-Autorisierung vollständig getrennt bleiben.
+                Mcp::web('/mcp/user', CustovisUserServer::class)
+                    ->middleware(['auth:api', CheckToken::class.':'.McpRegistrar::OAUTH_SCOPE, 'throttle:mcp']);
             });
+
+            // RFC 9728/8414-Metadaten + Passport-Autorisierung/-Token. Die
+            // Dynamic-Client-Registration (POST /oauth/register), die
+            // Mcp::oauthRoutes() mitregistriert, wird bewusst sofort wieder
+            // überschrieben: neue Clients legt ausschließlich ein Admin an
+            // (Entscheidung vom 2026-12-21 — offene Registrierung war 2026 bei
+            // 96,6 % untersuchter MCP-Server fehlerhaft/unsicher).
+            Mcp::oauthRoutes();
+            Route::post('/oauth/register', fn () => response()->json([
+                'error' => 'access_denied',
+                'error_description' => 'Client-Registrierung ist deaktiviert. Bitte einen Administrator kontaktieren.',
+            ], 403));
 
             // Web cron for hosts without shell/cronjob (token secured, no session).
             Route::middleware(['api', 'throttle:10,1'])->get('/cron/{token}', WebCronController::class)->name('web-cron');

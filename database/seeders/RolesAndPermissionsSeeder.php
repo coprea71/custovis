@@ -71,6 +71,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'time.track',
             'invoices.manage',
             'spam.manage',
+            'mcp:knowledgebase.read',
+            'mcp.oauth_clients.manage',
         ];
 
         $existing = Permission::query()->where('guard_name', 'web')->pluck('name')->all();

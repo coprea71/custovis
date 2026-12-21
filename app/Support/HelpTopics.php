@@ -48,6 +48,7 @@ class HelpTopics
         'nutzer' => ['Nutzer verwalten', 'Nutzer anlegen, einladen, Rollen vergeben und sperren', 'admin', 'users.manage'],
         'teams' => ['Teams verwalten', 'Teams anlegen und Mitglieder mit Team-Rolle zuordnen', 'admin', 'team.manage'],
         'rollen' => ['Rollen & Berechtigungen', 'Eigene Rollen anlegen und Berechtigungen zuweisen', 'admin', 'roles.manage'],
+        'mcp-oauth-clients' => ['MCP-Clients (OAuth)', 'KI-Clients für die persönliche MCP-Anmeldung einzelner Nutzer anlegen und widerrufen', 'admin', 'mcp.oauth_clients.manage'],
         'mailboxen' => ['Mailboxen', 'Postfächer per IMAP/SMTP anbinden und den Abruf prüfen', 'admin', 'mailboxes.manage'],
         'sla' => ['SLA & Geschäftszeiten', 'Reaktions- und Lösungsfristen je Priorität festlegen', 'admin', 'sla.manage'],
         'cmdb' => ['CMDB', 'Configuration Items und ihre Beziehungen pflegen', 'admin', 'cmdb.manage', 'cmdb'],

@@ -1,4 +1,4 @@
-Mit API-Keys binden Sie externe Systeme an Ihr Team an: Die **REST-API** legt Tickets an und fragt ihren Status ab (z. B. aus einem Webshop oder Kontaktformular), **MCP** erlaubt KI-Telefonassistenten, Tickets anzulegen und zu suchen, den Status abzufragen und freigegebene Wissensdatenbank-Artikel zu durchsuchen.
+Mit API-Keys binden Sie externe Systeme an Ihr Team an: Die **REST-API** legt Tickets an und fragt ihren Status ab (z. B. aus einem Webshop oder Kontaktformular), **MCP** erlaubt KI-Telefonassistenten, Tickets anzulegen und zu suchen, den Status abzufragen und freigegebene Wissensdatenbank-Artikel zu durchsuchen. Soll sich stattdessen ein einzelner Nutzer mit seinem eigenen Konto per OAuth anmelden (z. B. Claude Desktop mit den eigenen Rechten), siehe „MCP-Clients (OAuth)“.
 
 ## API-Key anlegen
 

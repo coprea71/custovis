@@ -19,6 +19,7 @@
         "laravel/fortify": "^1.40",
         "laravel/framework": "^12.0",
         "laravel/mcp": "^1.0",
+        "laravel/passport": "^13.14",
         "laravel/reverb": "^1.12",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^2.10.1",

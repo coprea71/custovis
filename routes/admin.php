@@ -13,6 +13,7 @@ use App\Livewire\Admin\KnowledgeBase\CategoryManager;
 use App\Livewire\Admin\MailboxManager;
 use App\Livewire\Admin\ManagementDashboard;
 use App\Livewire\Admin\ModuleManager;
+use App\Livewire\Admin\OauthClientManager;
 use App\Livewire\Admin\RoleManager;
 use App\Livewire\Admin\ServiceCatalogManager;
 use App\Livewire\Admin\Settings\ThemeManager;
@@ -29,6 +30,7 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/users', UserManager::class)->name('users');
     Route::get('/teams', TeamManager::class)->name('teams');
     Route::get('/roles', RoleManager::class)->name('roles');
+    Route::get('/mcp-oauth-clients', OauthClientManager::class)->name('mcp-oauth-clients');
     Route::get('/sla', SlaManager::class)->name('sla');
     Route::get('/cmdb', CmdbManager::class)->middleware('module:cmdb')->name('cmdb');
     Route::get('/mailboxes', MailboxManager::class)->name('mailboxes.index');

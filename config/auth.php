@@ -59,6 +59,12 @@ return [
             // tokens.
             'provider' => null,
         ],
+
+        // OAuth-Anmeldung bestehender Nutzerkonten am MCP-Server (/mcp/user).
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
     ],
 
     /*

@@ -19,6 +19,7 @@ class AdminNavigation
         'admin.users' => ['Nutzer', 'users.manage'],
         'admin.teams' => ['Teams', 'team.manage'],
         'admin.roles' => ['Rollen', 'roles.manage'],
+        'admin.mcp-oauth-clients' => ['MCP-Clients', 'mcp.oauth_clients.manage'],
         'admin.mailboxes.index' => ['Mailboxen', 'mailboxes.manage'],
         'admin.sla' => ['SLA', 'sla.manage'],
         'admin.cmdb' => ['CMDB', 'cmdb.manage', 'cmdb'],

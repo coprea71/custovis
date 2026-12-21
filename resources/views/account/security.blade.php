@@ -72,5 +72,28 @@
                 <button class="px-4 py-2 bg-calm-600 text-white rounded-xl text-sm font-medium">Speichern</button>
             </form>
         </section>
+
+        <h2 class="text-xl font-semibold text-slatecalm-900">Verbundene Apps</h2>
+        @if (session('status') === 'connected-app-revoked')
+            <p class="text-sm rounded-xl px-4 py-3 bg-calm-50 text-calm-700">Zugriff widerrufen.</p>
+        @endif
+        <section class="bg-white border border-slatecalm-200 rounded-2xl divide-y divide-slatecalm-200">
+            @forelse ($connectedApps as $clientId => $tokens)
+                @php($client = $tokens->first()->client)
+                <div class="p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-sm font-medium text-slatecalm-900">{{ $client->name }}</p>
+                        <p class="text-xs text-slate-500">Zugriff auf {{ url('/mcp/user') }} seit {{ $tokens->min('created_at')?->format('d.m.Y') }}</p>
+                    </div>
+                    <form method="POST" action="{{ route('account.connected-apps.revoke', $clientId) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button class="text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-700 hover:bg-red-100 shrink-0">Widerrufen</button>
+                    </form>
+                </div>
+            @empty
+                <p class="p-4 text-sm text-slate-400">Keine App verbunden.</p>
+            @endforelse
+        </section>
     </main>
 </x-layouts.app>
