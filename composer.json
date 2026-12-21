@@ -23,11 +23,13 @@
         "laravel/reverb": "^1.12",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^2.10.1",
+        "lcobucci/jwt": "~5.6.0",
         "livewire/livewire": "^4.4",
         "livewire/volt": "^1.11",
         "spatie/laravel-model-states": "^2.12",
         "spatie/laravel-permission": "^6.25",
         "symfony/html-sanitizer": "^7.4",
+        "symfony/psr-http-message-bridge": "^7.1",
         "webklex/laravel-imap": "^6.2"
     },
     "require-dev": {
