@@ -4,7 +4,10 @@ namespace Tests\Feature\Account;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Passport\Passport;
+use Illuminate\Support\Str;
+use Laravel\Passport\Client;
+use Laravel\Passport\ClientRepository;
+use Laravel\Passport\Token;
 use Tests\TestCase;
 
 class ConnectedAppsTest extends TestCase
@@ -48,14 +51,14 @@ class ConnectedAppsTest extends TestCase
         $this->assertFalse($owner->tokens()->where('client_id', $client->id)->firstOrFail()->revoked);
     }
 
-    private function authorizedClientFor(User $user): \Laravel\Passport\Client
+    private function authorizedClientFor(User $user): Client
     {
-        $client = app(\Laravel\Passport\ClientRepository::class)->createAuthorizationCodeGrantClient(
+        $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
             'Test-Client', ['https://example.com/callback'], confidential: false,
         );
 
-        \Laravel\Passport\Token::query()->create([
-            'id' => (string) \Illuminate\Support\Str::random(80),
+        Token::query()->create([
+            'id' => (string) Str::random(80),
             'user_id' => $user->id,
             'client_id' => $client->id,
             'scopes' => ['mcp:use'],

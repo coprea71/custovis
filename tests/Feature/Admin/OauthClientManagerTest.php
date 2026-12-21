@@ -3,11 +3,11 @@
 namespace Tests\Feature\Admin;
 
 use App\Livewire\Admin\OauthClientManager;
-use App\Models\AuditLog;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Passport\Client;
+use Laravel\Passport\ClientRepository;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -60,7 +60,7 @@ class OauthClientManagerTest extends TestCase
 
     public function test_admin_revokes_a_client_and_it_is_audited(): void
     {
-        $client = app(\Laravel\Passport\ClientRepository::class)->createAuthorizationCodeGrantClient(
+        $client = app(ClientRepository::class)->createAuthorizationCodeGrantClient(
             'Zu widerrufen', ['https://example.com/callback'], confidential: false,
         );
 
