@@ -2,7 +2,7 @@
 
 return [
 
-    'version' => '0.16.1',
+    'version' => '0.17.0',
 
     /*
     | Update check (28.md): GitHub repository whose releases carry the

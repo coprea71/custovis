@@ -8,6 +8,26 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-21
+
+### Hinzugefügt
+
+- **OAuth-Anmeldung für MCP:** Eigener Zugang `/mcp/user`, über den sich
+  bestehende Nutzerkonten per OAuth 2.1 (Authorization Code + PKCE) mit
+  einem eigenen KI-Client verbinden können — unabhängig vom team-weiten
+  API-Key für Telefonassistenten (`/mcp`). Neue Clients werden ausschließlich
+  von einem Admin unter **Administration → MCP-Clients** angelegt (keine
+  offene Selbstregistrierung); Nutzer sehen und widerrufen ihre eigenen
+  Autorisierungen unter **Kontosicherheit → Verbundene Apps**. Werkzeuge auf
+  diesem Weg liefern keine personenbezogenen Kundendaten.
+
+### Geändert
+
+- Migration ergänzt die Tabellen für die OAuth-Anmeldung
+  (`/admin/system/migrate` nach dem Update ausführen). Zusätzlich einmalig
+  `php artisan passport:keys` auf dem Server ausführen, bevor `/mcp/user`
+  nutzbar ist.
+
 ## [0.16.1] - 2026-11-20
 
 ### Sicherheit
