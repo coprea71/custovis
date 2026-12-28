@@ -123,7 +123,7 @@ nebeneinander:
 
 - **WhatsApp Business** über die Meta Cloud API: Ein Chat entspricht einem Ticket,
   inklusive 24-Stunden-Regel und genehmigter Vorlagen.
-- **REST-API** (`POST /api/v1/tickets`) mit API-Keys, die jedes Team selbst verwaltet.
+- **REST-API** (`POST /api/v1/tickets`) mit API-Keys, die jedes Team selbst verwaltet; Löschen per `DELETE /api/v1/tickets/{id}` mit eigenem Recht.
 - **GitHub-/GitLab-Issues** werden per Webhook oder regelmäßiger Abfrage als Tickets
   importiert, auch aus selbst betriebenen GitLab-Instanzen.
 - **MCP-Schnittstelle** (`POST /mcp`) für KI-Telefonassistenten: Tickets anlegen und

@@ -11,6 +11,8 @@ Route::prefix('v1')->group(function () {
         ->post('/tickets', [TicketApiController::class, 'store']);
     Route::middleware(['auth:sanctum', CheckAbilities::class.':tickets.view', 'throttle:api-tickets'])
         ->get('/tickets/{ticket}', [TicketApiController::class, 'show'])->whereNumber('ticket');
+    Route::middleware(['auth:sanctum', CheckAbilities::class.':tickets.delete', 'throttle:api-tickets'])
+        ->delete('/tickets/{ticket}', [TicketApiController::class, 'destroy'])->whereNumber('ticket');
 
     // Signature/token-verified in the controller — no Sanctum guard, since
     // GitHub/GitLab authenticate the webhook via HMAC signature / shared

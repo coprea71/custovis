@@ -75,6 +75,7 @@ class Ticket extends Model
 
     protected $fillable = [
         'team_id',
+        'api_client_id',
         'mailbox_id',
         'whatsapp_account_id',
         'type',
@@ -341,6 +342,16 @@ class Ticket extends Model
     public function messages(): HasMany
     {
         return $this->hasMany(TicketMessage::class)->orderBy('created_at');
+    }
+
+    /**
+     * The API key that created this ticket, if it came in via the REST API.
+     *
+     * @return BelongsTo<ApiClient, $this>
+     */
+    public function apiClient(): BelongsTo
+    {
+        return $this->belongsTo(ApiClient::class);
     }
 
     /**

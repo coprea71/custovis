@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Exceptions\TicketErasureRefusedException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\StoreExternalTicketRequest;
 use App\Models\ApiClient;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
+use App\Services\Compliance\TicketErasureService;
 use App\Services\TicketAutoMailService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class TicketApiController extends Controller
 {
@@ -23,6 +26,7 @@ class TicketApiController extends Controller
             'mailbox_id' => $this->sendingMailboxId($client),
             'type' => 'support_ticket',
             'source' => 'api',
+            'api_client_id' => $client->id,
             'subject' => $request->string('subject'),
             'priority' => $request->input('priority', 'normal'),
             'requester_email' => $request->string('requester_email'),
@@ -56,6 +60,24 @@ class TicketApiController extends Controller
         abort_if($found === null, 404, 'Ticket nicht gefunden.');
 
         return response()->json(['data' => $this->payload($found)]);
+    }
+
+    /**
+     * 204 erased, 404 not there, 409 there but to be handled by a person.
+     * A ticket this team's key created but that was moved to another team is
+     * reported as a conflict, so the caller does not take it for erased.
+     */
+    public function destroy(Request $request, int $ticket, TicketErasureService $erasure): JsonResponse|Response
+    {
+        /** @var ApiClient $client */
+        $client = $request->user();
+        try {
+            abort_unless($erasure->erase($ticket, $client), 404, 'Ticket nicht gefunden.');
+        } catch (TicketErasureRefusedException $exception) {
+            return response()->json(['message' => $exception->getMessage(), 'reason' => $exception->reason], 409);
+        }
+
+        return response()->noContent();
     }
 
     /**

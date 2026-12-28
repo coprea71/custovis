@@ -21,6 +21,9 @@ class ApiKeyManager extends Component
     // Granted together with ABILITY_REST: a client may read back the tickets it can create.
     public const ABILITY_REST_VIEW = 'tickets.view';
 
+    // Irreversible, therefore never granted by default (Art. 25 GDPR).
+    public const ABILITY_REST_DELETE = 'tickets.delete';
+
     public const ABILITY_MCP = 'mcp.tools.use';
 
     public Team $team;
@@ -32,6 +35,8 @@ class ApiKeyManager extends Component
     public bool $allowRest = true;
 
     public bool $allowMcp = false;
+
+    public bool $allowTicketDelete = false;
 
     public ?int $mailboxId = null;
 
@@ -69,6 +74,7 @@ class ApiKeyManager extends Component
             'newClientName' => ['required', 'string', 'max:255'],
             'allowRest' => ['boolean'],
             'allowMcp' => ['boolean'],
+            'allowTicketDelete' => ['boolean'],
             'kbCategoryIds.*' => ['integer', 'exists:knowledge_base_categories,id'],
             'mailboxId' => ['nullable', 'integer', Rule::in($this->mailboxes()->modelKeys())],
         ]);
@@ -89,6 +95,7 @@ class ApiKeyManager extends Component
         $abilities = array_keys(array_filter([
             self::ABILITY_REST => $this->allowRest,
             self::ABILITY_REST_VIEW => $this->allowRest,
+            self::ABILITY_REST_DELETE => $this->allowRest && $this->allowTicketDelete,
             self::ABILITY_MCP => $this->allowMcp,
         ]));
         $token = $client->createToken($client->name, $abilities);
@@ -97,7 +104,7 @@ class ApiKeyManager extends Component
         AuditLog::record('api_client.created', Auth::user(), $this->team, $client, ['name' => $client->name, 'abilities' => $abilities]);
 
         $this->plainTextToken = $token->plainTextToken;
-        $this->reset(['newClientName', 'allowMcp', 'kbCategoryIds']);
+        $this->reset(['newClientName', 'allowMcp', 'allowTicketDelete', 'kbCategoryIds']);
     }
 
     public function editKbCategories(int $clientId): void

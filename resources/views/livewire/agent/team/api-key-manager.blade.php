@@ -32,6 +32,7 @@
             @error('allowRest') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
 
             @if ($allowRest)
+                <label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" wire:model="allowTicketDelete"> Per API angelegte Tickets endgültig löschen dürfen (DSGVO-Löschung)</label>
                 <label class="block text-xs font-medium text-slate-600">Mailbox für Kundenmails (Eingangsbestätigung, Antworten, Statusmails)
                     <select wire:model="mailboxId" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm font-normal">
                         <option value="">— keine Mails versenden —</option>
@@ -64,7 +65,7 @@
                     <div>
                         <p class="font-medium text-slatecalm-900">{{ $client->name }}</p>
                         <p class="text-xs text-slate-500">
-                            {{ collect([in_array('tickets.create', $abilities) ? 'REST' : null, in_array('mcp.tools.use', $abilities) ? 'MCP' : null])->filter()->join(' + ') ?: '—' }} ·
+                            {{ collect([in_array('tickets.create', $abilities) ? 'REST' : null, in_array('tickets.delete', $abilities) ? 'Löschen' : null, in_array('mcp.tools.use', $abilities) ? 'MCP' : null])->filter()->join(' + ') ?: '—' }} ·
                             Erstellt von {{ $client->creator->name }} ·
                             {{ $client->isRevoked() ? 'Widerrufen '.$client->revoked_at->diffForHumans() : 'Aktiv' }} ·
                             Letzte Nutzung: {{ optional($client->tokens->first())->last_used_at?->diffForHumans() ?? 'nie' }}

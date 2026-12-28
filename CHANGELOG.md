@@ -8,6 +8,25 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Tickets per REST-API löschen:** `DELETE /api/v1/tickets/{id}` löscht ein
+  per API angelegtes Ticket endgültig, samt Nachrichten, Anhängen und
+  Ticket-Chat. Dafür braucht der API-Key das neue, standardmäßig
+  abgeschaltete Recht zum Löschen (neuen Schlüssel anlegen). Antworten:
+  204 gelöscht, 404 nicht vorhanden, 409 von Hand prüfen (verschoben, nicht
+  per API angelegt, mit fremden Tickets zusammengeführt, mit Arbeitszeiten,
+  Einsatzterminen oder Rechnung). Der Kundendatensatz bleibt erhalten.
+  Nicht erfasst: verschlüsselte Datensicherungen, versendete Mails, die
+  empfangenen Mails im Postfach (als ungelesen markiert werden sie erneut
+  importiert), Einträge in der Spam-Sperrliste und aus Tickets erstellte
+  Wissensartikel.
+
+### Geändert
+
+- Migration ergänzt `tickets.api_client_id` (**Administration → System**
+  nach dem Update ausführen). Bei älteren Tickets bleibt das Feld leer.
+
 ## [0.17.0] - 2026-12-21
 
 ### Hinzugefügt

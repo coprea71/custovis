@@ -111,7 +111,7 @@ thread. The workspace at `/agent` shows the ticket list and the ticket side by s
 
 - **WhatsApp Business** via the Meta Cloud API: one chat equals one ticket,
   including the 24-hour rule and approved templates.
-- **REST API** (`POST /api/v1/tickets`) with API keys managed by each team.
+- **REST API** (`POST /api/v1/tickets`) with API keys managed by each team; erasure via `DELETE /api/v1/tickets/{id}` with its own permission.
 - **GitHub/GitLab issues** are imported as tickets via webhook or periodic polling,
   including self-hosted GitLab instances.
 - **MCP interface** (`POST /mcp`) for AI phone assistants: create and search tickets,
