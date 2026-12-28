@@ -8,6 +8,8 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-28
+
 ### Hinzugefügt
 
 - **Tickets per REST-API löschen:** `DELETE /api/v1/tickets/{id}` löscht ein
@@ -29,6 +31,8 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ### Geändert
 
+- Sicherheitsupdate der Abhängigkeiten `league/commonmark`, `nesbot/carbon`
+  und `spomky-labs/pki-framework`.
 - Migration ergänzt `tickets.api_client_id` (**Administration → System**
   nach dem Update ausführen). Bei älteren Tickets bleibt das Feld leer.
 
