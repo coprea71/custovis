@@ -88,7 +88,7 @@ class TicketErasureService
         return $ticket->source === 'api' && AuditLog::query()
             ->where('action', 'ticket.created')
             ->where('auditable_type', Ticket::class)
-            ->where('auditable_id', $ticket->id)
+            ->where('auditable_id', (string) $ticket->id)
             ->where('team_id', $client->team_id)
             ->exists();
     }

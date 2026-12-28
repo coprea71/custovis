@@ -22,6 +22,11 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
   importiert), Einträge in der Spam-Sperrliste und aus Tickets erstellte
   Wissensartikel.
 
+### Behoben
+
+- Auf MySQL/MariaDB ließ sich kein OAuth-Client anlegen: Seine ID passte nicht
+  ins Audit-Log. Die Migration verbreitert die Spalte.
+
 ### Geändert
 
 - Migration ergänzt `tickets.api_client_id` (**Administration → System**

@@ -111,7 +111,7 @@ class ErpCustomerLookupServiceTest extends TestCase
         $this->assertCount(2, $logs);
         $this->assertSame($team->id, $logs[0]->team_id);
         $this->assertSame($user->id, $logs[0]->user_id);
-        $this->assertSame($connection->id, $logs[0]->auditable_id);
+        $this->assertEquals($connection->id, $logs[0]->auditable_id);
         $this->assertSame('kunde@example.com', $logs[0]->meta['customer_reference']);
         $this->assertSame(['live', 'cache'], $logs->pluck('meta.source')->all());
         $this->assertStringNotContainsString('odoo-secret-key', $logs->toJson());
