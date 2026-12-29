@@ -11,7 +11,7 @@
                     $modules = app(\App\Services\ModuleAccess::class);
                     $navItems = array_filter([
                         'portal.tickets.index' => $signedIn ? 'Meine Anfragen' : null,
-                        'portal.requests.create' => $signedIn && $modules->enabled('service-catalog') ? 'Neue Anfrage' : null,
+                        'portal.requests.create' => $signedIn && \App\Services\ServiceCatalogService::portalRequestsAvailable() ? 'Neue Anfrage' : null,
                         'portal.kb.index' => $signedIn && $modules->enabled('knowledge-base') ? 'Hilfe-Artikel' : null,
                         'portal.help.index' => 'Anleitungen',
                     ]);

@@ -46,7 +46,7 @@
             </div>
         </section>
 
-        <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-xs text-slate-400">
+        <footer class="max-w-5xl w-full mx-auto px-4 py-6 text-xs text-slate-500">
             {{ config('app.name') }} · betrieben mit Custovis – Service Suite (Open Source, AGPLv3)
         </footer>
     </main>

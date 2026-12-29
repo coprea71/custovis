@@ -48,7 +48,7 @@
             </div>
         </form>
     @else
-        <p class="text-sm text-slate-400">Bitte zuerst ein Team anlegen.</p>
+        <p class="text-sm text-slate-500">Bitte zuerst ein Team anlegen.</p>
     @endif
 
     <livewire:admin.customer-sla-manager />

@@ -5,6 +5,7 @@ namespace App\Livewire\Agent;
 use App\Jobs\SendTicketReplyJob;
 use App\Jobs\SendWhatsappReplyJob;
 use App\Livewire\Agent\Concerns\MergesTickets;
+use App\Livewire\Concerns\AttachesReplyFiles;
 use App\Models\CannedResponse;
 use App\Models\KnowledgeBaseArticle;
 use App\Models\SpamRule;
@@ -30,6 +31,7 @@ use Livewire\WithPagination;
 #[Layout('layouts.agent')]
 class TicketWorkspace extends Component
 {
+    use AttachesReplyFiles;
     use MergesTickets;
     use WithPagination;
 
@@ -42,7 +44,7 @@ class TicketWorkspace extends Component
 
     public ?int $ticketId = null;
 
-    public string $statusFilter = 'open';
+    public string $statusFilter = 'unresolved';
 
     public string $assigneeFilter = 'all';
 
@@ -169,6 +171,7 @@ class TicketWorkspace extends Component
     {
         $this->ticketId = $ticketId;
         $this->replyBody = '';
+        $this->clearReplyFiles();
         $this->resetReplyVisibility(Ticket::query()->visibleTo(auth()->user())->find($ticketId));
         $this->rememberReadPosition();
         $this->dispatch('focus-reply');
@@ -206,6 +209,7 @@ class TicketWorkspace extends Component
         TicketReadState::markUnread(auth()->user(), $ticket);
         $this->ticketId = null;
         $this->replyBody = '';
+        $this->clearReplyFiles();
     }
 
     /**
@@ -222,6 +226,7 @@ class TicketWorkspace extends Component
         app(SpamFilterService::class)->markAsSpam($ticket, $type, auth()->user());
         $this->ticketId = null;
         $this->replyBody = '';
+        $this->clearReplyFiles();
     }
 
     /**
@@ -281,6 +286,7 @@ class TicketWorkspace extends Component
         if ($this->ticketId && ! $this->filteredTickets()->whereKey($this->ticketId)->exists()) {
             $this->ticketId = null;
             $this->replyBody = '';
+            $this->clearReplyFiles();
         }
     }
 
@@ -321,16 +327,25 @@ class TicketWorkspace extends Component
             return;
         }
 
+        if ($this->filesFor($ticket) !== [] && $ticket->source === 'whatsapp' && $this->replyVisibility === TicketMessage::VISIBILITY_PUBLIC) {
+            $this->addError("replyFiles.{$ticket->id}", 'Über WhatsApp werden keine Anhänge versendet. Bitte Dateien entfernen oder als interne Notiz speichern.');
+
+            return;
+        }
+
+        $this->validateReplyFiles($ticket);
+
         // Resolved before storing so the history shows exactly what the customer received.
         $body = strtr($this->replyBody, TeamMailLayout::placeholderValues($ticket, auth()->user()));
-        $message = $ticket->messages()->create([
+        // Files are stored before the mail job runs, which attaches them.
+        $message = $this->createWithReplyFiles($ticket, fn () => $ticket->messages()->create([
             'visibility' => $this->replyVisibility,
             'direction' => 'outgoing',
             'author_user_id' => auth()->id(),
             'body_html' => nl2br(e($body)),
             'body_text' => $body,
             'message_id' => TicketMessage::newMessageId(),
-        ]);
+        ]));
 
         if ($message->visibility === TicketMessage::VISIBILITY_PUBLIC) {
             if ($ticket->sendsMail()) {
@@ -341,6 +356,7 @@ class TicketWorkspace extends Component
         }
 
         $this->replyBody = '';
+        $this->clearReplyFiles();
     }
 
     public function sendWhatsappTemplate(int $templateId): void

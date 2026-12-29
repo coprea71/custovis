@@ -6,9 +6,12 @@ use App\Models\FieldSyncOperation;
 use App\Models\ServiceAppointment;
 use App\Models\TechnicianProfile;
 use App\States\Appointment\AppointmentState;
+use App\Support\ScrubbedException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use PDOException;
 use Throwable;
 
 /**
@@ -34,14 +37,17 @@ class FieldSyncService
                 ->exists();
 
             if (! $alreadyDone) {
-                [$result, $message] = $this->applyOne($technician, $operation);
-                FieldSyncOperation::query()->create([
-                    'technician_profile_id' => $technician->id,
-                    'operation_uuid' => $operation['id'],
-                    'type' => $operation['type'],
-                    'result' => $result,
-                    'message' => $message,
-                ]);
+                // Effect and record become visible together, so /field/today never shows one without the other.
+                DB::transaction(function () use ($technician, $operation) {
+                    [$result, $message] = $this->applyOne($technician, $operation);
+                    FieldSyncOperation::query()->create([
+                        'technician_profile_id' => $technician->id,
+                        'operation_uuid' => $operation['id'],
+                        'type' => $operation['type'],
+                        'result' => $result,
+                        'message' => $message,
+                    ]);
+                }, 3);
             }
         }
     }
@@ -71,7 +77,12 @@ class FieldSyncService
         } catch (ValidationException $e) {
             return [FieldSyncOperation::REJECTED, collect($e->errors())->flatten()->first()];
         } catch (Throwable $e) {
-            report($e);
+            // A deadlock has rolled the transaction back already: let it run again.
+            if ($e instanceof PDOException && (string) $e->getCode() === '40001') {
+                throw $e;
+            }
+
+            report(ScrubbedException::from($e));
 
             return [FieldSyncOperation::REJECTED, 'Operation konnte nicht verarbeitet werden.'];
         }

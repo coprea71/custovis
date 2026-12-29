@@ -8,6 +8,7 @@ use App\Models\Mailbox;
 use App\Services\MailboxImapService;
 use App\Services\MailToTicketService;
 use App\Support\MailPriority;
+use App\Support\ScrubbedException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Log;
@@ -46,7 +47,7 @@ class FetchMailboxJob implements ShouldQueue
                 $mailToTicket->import($this->mailbox, $this->toIncomingMailData($message));
                 $message->setFlag('Seen');
             } catch (Throwable $e) {
-                Log::error("FetchMailboxJob: failed to import message [{$message->getMessageId()}] for mailbox [{$this->mailbox->id}]: {$e->getMessage()}");
+                Log::error("FetchMailboxJob: failed to import message [{$message->getMessageId()}] for mailbox [{$this->mailbox->id}]: ".ScrubbedException::from($e)->getMessage());
             }
         }
 

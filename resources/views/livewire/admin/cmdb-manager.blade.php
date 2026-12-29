@@ -9,11 +9,11 @@
             @forelse ($items as $item)
                 <button type="button" wire:key="ci-{{ $item->id }}" wire:click="edit({{ $item->id }})"
                         class="w-full text-left px-3 py-2 rounded-lg text-sm {{ $editingId === $item->id ? 'bg-calm-100 text-calm-800' : 'hover:bg-slatecalm-100' }}">
-                    <span class="block">{{ $item->name }} @if ($item->status === 'retired') <span class="text-xs text-slate-400">(außer Betrieb)</span> @endif</span>
-                    <span class="text-xs text-slate-400">{{ \App\Livewire\Admin\CmdbManager::TYPES[$item->type] ?? $item->type }} · {{ $item->team->name }}</span>
+                    <span class="block">{{ $item->name }} @if ($item->status === 'retired') <span class="text-xs text-slate-500">(außer Betrieb)</span> @endif</span>
+                    <span class="text-xs text-slate-500">{{ \App\Livewire\Admin\CmdbManager::TYPES[$item->type] ?? $item->type }} · {{ $item->team->name }}</span>
                 </button>
             @empty
-                <p class="p-2 text-sm text-slate-400">Noch keine CIs.</p>
+                <p class="p-2 text-sm text-slate-500">Noch keine CIs.</p>
             @endforelse
         </section>
 
@@ -51,7 +51,7 @@
                         <p class="flex justify-between">{{ \App\Livewire\Admin\CmdbManager::RELATIONS[$rel->relation_type] ?? $rel->relation_type }} <strong>{{ $rel->target->name }}</strong>
                             <button type="button" wire:click="removeRelation({{ $rel->id }})" class="text-xs text-red-600">Entfernen</button></p>
                     @empty
-                        <p class="text-slate-400">Keine Beziehungen.</p>
+                        <p class="text-slate-500">Keine Beziehungen.</p>
                     @endforelse
                     <div class="flex flex-wrap gap-2 pt-2 border-t border-slatecalm-200">
                         <select wire:model="relation.type" aria-label="Beziehungstyp" class="border border-slatecalm-200 rounded-xl px-2 py-1.5">

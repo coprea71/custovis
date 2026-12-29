@@ -45,12 +45,13 @@ Alle Nachrichten, Anhänge und Zeiteinträge wandern ins Zielticket. Es übernim
 2. Achten Sie oben auf den Hinweis, ob gerade ein Kollege dasselbe Ticket geöffnet hat, damit nicht zwei Personen gleichzeitig antworten.
 3. Wählen Sie über dem Antwortfeld **Öffentliche Antwort**.
 4. Wählen Sie bei Bedarf unter **Textbaustein einfügen...** eine Vorlage aus. Der Text wird an Ihre Antwort angehängt und lässt sich danach anpassen.
-5. Schreiben Sie Ihre Antwort und klicken Sie auf **Senden**. Bei E-Mail-Tickets geht die Antwort per E-Mail an den Kunden, bei WhatsApp-Tickets per WhatsApp. Kunden mit Portal-Zugang sehen öffentliche Antworten zusätzlich im Kundenportal.
+5. Bei Bedarf hängen Sie über das Dateifeld bis zu 5 Dateien an (zusammen höchstens 15 MB). Bei E-Mail-Tickets gehen sie mit der Mail raus, bei WhatsApp-Tickets sind Anhänge nicht möglich.
+6. Schreiben Sie Ihre Antwort und klicken Sie auf **An Kunden senden**. Bei E-Mail-Tickets geht die Antwort per E-Mail an den Kunden, bei WhatsApp-Tickets per WhatsApp. Kunden mit Portal-Zugang sehen öffentliche Antworten zusätzlich im Kundenportal.
 
 ## Interne Notiz schreiben
 
 1. Wählen Sie über dem Antwortfeld **Interne Notiz**.
-2. Schreiben Sie die Notiz und klicken Sie auf **Senden**.
+2. Schreiben Sie die Notiz, hängen Sie bei Bedarf Dateien an und klicken Sie auf **Notiz speichern**.
 3. Die Notiz erscheint im Verlauf mit dem Vermerk **Interne Notiz**. Kunden sehen sie nie.
 
 ## Status, Priorität, Team und Bearbeiter ändern

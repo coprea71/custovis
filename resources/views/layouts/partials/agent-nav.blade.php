@@ -14,7 +14,7 @@
     @module('change-management')
         @can('changes.approve')
             <x-nav-link :href="route('agent.approvals')" :active="request()->routeIs('agent.approvals')"
-                        :badge="\App\Models\CabApproval::query()->where('approver_user_id', auth()->id())->where('decision', 'pending')->count() ?: null">CAB-Freigaben</x-nav-link>
+                        :badge="\App\Models\CabApproval::query()->where('approver_user_id', auth()->id())->where('decision', 'pending')->count() ?: null">Change-Freigaben</x-nav-link>
         @endcan
     @endmodule
     @module('field-service')
@@ -34,9 +34,9 @@
     @endmodule
 
     @foreach (auth()->user()->teams as $navTeam)
-        <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{{ $navTeam->name }}</p>
+        <p class="px-3 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ $navTeam->name }}</p>
         @module('reporting')
-            <x-nav-link :href="route('agent.team.dashboard', $navTeam)" :active="request()->is('agent/team/'.$navTeam->id.'/dashboard')">Dashboard</x-nav-link>
+            <x-nav-link :href="route('agent.team.dashboard', $navTeam)" :active="request()->is('agent/team/'.$navTeam->id.'/dashboard')">Team-Übersicht</x-nav-link>
         @endmodule
         @if ($navTeam->pivot->role_in_team === 'team_admin')
             <x-nav-link :href="route('agent.team.settings', $navTeam)" :active="request()->is('agent/team/'.$navTeam->id.'/settings*')">Einstellungen</x-nav-link>

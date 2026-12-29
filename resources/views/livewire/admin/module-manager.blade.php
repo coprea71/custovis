@@ -11,7 +11,7 @@
                     <div>
                         <p class="font-medium text-slatecalm-900">{{ $module->name }}</p>
                         <p class="text-xs text-slate-500">{{ \App\Livewire\Admin\ModuleManager::DESCRIPTIONS[$module->slug] ?? $module->slug }}</p>
-                        <p class="text-xs text-slate-400">
+                        <p class="text-xs text-slate-500">
                             Zugang: {{ $module->roles->isEmpty() && $module->users->isEmpty() ? 'alle' : collect([$module->roles->pluck('name')->join(', '), $module->users->pluck('name')->join(', ')])->filter()->join(' · ') }}
                         </p>
                     </div>

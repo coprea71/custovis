@@ -22,3 +22,7 @@ Der Service-Katalog listet Leistungen, die Kunden im Kundenportal anfragen könn
 ## Gut zu wissen
 
 - Sind keine Leistungen aktiv, sehen Kunden im Portal einen entsprechenden Hinweis.
+
+## Freie Anfragen
+
+Unter **Freie Anfragen im Kundenportal** wählen Sie das Team für Anfragen, die zu keinem Eintrag passen. Erst dann sehen Kunden die Auswahl **Etwas anderes**.

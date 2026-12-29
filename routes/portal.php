@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Attachments\PortalTicketAttachmentController;
 use App\Http\Controllers\Portal\PortalAuthController;
 use App\Http\Controllers\Portal\PortalPasswordResetController;
 use App\Http\Middleware\EnsureCustomerIsActive;
@@ -31,7 +32,8 @@ Route::middleware(['auth:customer', EnsureCustomerIsActive::class, ScopeTicketsT
 
     Route::get('/', TicketList::class)->name('tickets.index');
     Route::get('/tickets/{ticket}', TicketDetail::class)->name('tickets.show');
-    Route::get('/requests/new', NewRequest::class)->middleware('module:service-catalog')->name('requests.create');
+    Route::get('/attachments/{attachment}', PortalTicketAttachmentController::class)->name('attachments.show');
+    Route::get('/requests/new', NewRequest::class)->name('requests.create');
     Route::get('/kb', KnowledgeBase::class)->middleware('module:knowledge-base')->name('kb.index');
     Route::get('/kb/{article}', KnowledgeBase::class)->whereNumber('article')->middleware('module:knowledge-base')->name('kb.show');
 });

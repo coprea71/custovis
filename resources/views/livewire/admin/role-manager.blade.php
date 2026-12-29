@@ -14,9 +14,9 @@
                     <th class="p-3 font-medium text-slate-600">Berechtigung</th>
                     @foreach ($roles as $role)
                         <th class="p-3 font-medium text-slate-700 whitespace-nowrap">
-                            {{ $role->name }} <span class="text-xs text-slate-400">({{ $role->users_count }})</span>
+                            {{ $role->name }} <span class="text-xs text-slate-500">({{ $role->users_count }})</span>
                             @if ($role->name !== \App\Livewire\Admin\RoleManager::PROTECTED_ROLE)
-                                <button type="button" wire:click="deleteRole({{ $role->id }})" wire:confirm="Rolle „{{ $role->name }}“ löschen? Nutzer verlieren die zugehörigen Rechte." class="ml-1 text-xs text-red-600" aria-label="Rolle löschen">×</button>
+                                <button type="button" wire:click="deleteRole({{ $role->id }})" data-confirm-label="Rolle löschen" data-confirm-danger wire:confirm="Rolle „{{ $role->name }}“ löschen? Nutzer verlieren die zugehörigen Rechte." class="ml-1 text-xs text-red-600" aria-label="Rolle löschen">×</button>
                             @endif
                         </th>
                     @endforeach
@@ -39,5 +39,5 @@
             </tbody>
         </table>
     </div>
-    <p class="text-xs text-slate-400">Die Rolle „system_admin“ besitzt immer alle Berechtigungen und ist nicht änderbar.</p>
+    <p class="text-xs text-slate-500">Die Rolle „system_admin“ besitzt immer alle Berechtigungen und ist nicht änderbar.</p>
 </div>

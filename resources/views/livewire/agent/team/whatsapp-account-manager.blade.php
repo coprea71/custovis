@@ -72,7 +72,7 @@
                 </div>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine WhatsApp-Verbindung angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine WhatsApp-Verbindung angelegt.</p>
         @endforelse
     </div>
 </div>

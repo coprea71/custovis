@@ -8,7 +8,7 @@
             <span wire:loading wire:target="loadCustomer">Wird geladen…</span>
         </button>
     @elseif ($results === [])
-        <p class="text-xs text-slate-400">Keine aktive ERP-Anbindung oder keine E-Mail-Adresse als Kundenreferenz vorhanden.</p>
+        <p class="text-xs text-slate-500">Keine aktive ERP-Anbindung oder keine E-Mail-Adresse als Kundenreferenz vorhanden.</p>
     @else
         <div class="space-y-3">
             @foreach ($results as $result)
@@ -17,7 +17,7 @@
                     @if ($result['status'] === 'error')
                         <p class="text-xs text-amber-700">ERP derzeit nicht erreichbar. Bitte später erneut versuchen.</p>
                     @elseif ($result['status'] === 'not_found')
-                        <p class="text-xs text-slate-400">Kein passender Kunde gefunden.</p>
+                        <p class="text-xs text-slate-500">Kein passender Kunde gefunden.</p>
                     @else
                         <dl class="text-xs space-y-1">
                             @foreach ($result['fields'] as $label => $value)

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Agent\InvoiceFileController;
+use App\Http\Controllers\Attachments\AgentTicketAttachmentController;
 use App\Http\Controllers\Chat\ChatAttachmentController;
 use App\Livewire\Agent\AgentDashboard;
 use App\Livewire\Agent\ApprovalInbox;
@@ -30,6 +31,8 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/tickets', TicketWorkspace::class)->name('tickets.index');
     Route::get('/tickets/create', CreateTicket::class)->name('tickets.create');
     Route::get('/tickets/{ticket}', TicketWorkspace::class)->name('tickets.show');
+
+    Route::get('/attachments/{attachment}', AgentTicketAttachmentController::class)->name('attachments.show');
 
     Route::get('/help', HelpCenter::class)->name('help.index');
     Route::get('/help/{topic}', HelpCenter::class)->where('topic', '[a-z0-9-]+')->name('help.show');

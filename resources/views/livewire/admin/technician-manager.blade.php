@@ -11,11 +11,11 @@
                     <li wire:key="t-{{ $technician->id }}">
                         <button type="button" wire:click="select({{ $technician->id }})"
                                 class="w-full text-left px-3 py-2 rounded-lg text-sm {{ $selectedId === $technician->id ? 'bg-calm-100 text-calm-800' : 'hover:bg-slatecalm-100' }}">
-                            {{ $technician->user->name }} @unless ($technician->active) <span class="text-xs text-slate-400">(inaktiv)</span> @endunless
+                            {{ $technician->user->name }} @unless ($technician->active) <span class="text-xs text-slate-500">(inaktiv)</span> @endunless
                         </button>
                     </li>
                 @empty
-                    <li class="text-sm text-slate-400">Noch keine Techniker.</li>
+                    <li class="text-sm text-slate-500">Noch keine Techniker.</li>
                 @endforelse
             </ul>
             <div class="flex gap-2 pt-3 border-t border-slatecalm-200">
@@ -42,7 +42,7 @@
                     <label class="block text-sm">Heimatstandort (Adresse)
                         <input type="text" wire:model="profile.home_address" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2">
                     </label>
-                    <p class="text-xs text-slate-400">Koordinaten: {{ $selected->home_lat !== null ? $selected->home_lat.', '.$selected->home_lng : 'nicht ermittelt (Nominatim nicht konfiguriert oder Adresse unbekannt)' }}</p>
+                    <p class="text-xs text-slate-500">Koordinaten: {{ $selected->home_lat !== null ? $selected->home_lat.', '.$selected->home_lng : 'nicht ermittelt (Nominatim nicht konfiguriert oder Adresse unbekannt)' }}</p>
                     <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="profile.active"> aktiv</label>
                     <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="profile.location_tracking_consent"> Einwilligung zur Standortübermittlung liegt vor</label>
                     <button type="button" wire:click="saveProfile" class="px-4 py-2 bg-calm-600 text-white rounded-xl text-sm">Speichern</button>

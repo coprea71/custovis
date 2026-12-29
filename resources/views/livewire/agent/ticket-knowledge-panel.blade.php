@@ -9,7 +9,7 @@
     @if ($ticket->resolvedWithArticle)
         <div class="mb-3 text-xs bg-calm-50 border border-calm-200 rounded-lg p-2">
             Gelöst mit: <a href="{{ route('agent.kb.show', $ticket->resolvedWithArticle) }}" class="font-medium text-calm-800 hover:underline">{{ $ticket->resolvedWithArticle->title }}</a>
-            <button type="button" wire:click="clearResolved" class="ml-1 text-slate-400 hover:text-red-600">&times;</button>
+            <button type="button" wire:click="clearResolved" class="ml-1 text-slate-500 hover:text-red-600">&times;</button>
         </div>
     @endif
 
@@ -19,7 +19,7 @@
         @foreach ($results as $article)
             <li wire:key="kb-result-{{ $article->id }}" class="text-xs border border-slatecalm-200 rounded-lg p-2">
                 <p class="font-medium text-slatecalm-900">{{ $article->title }}</p>
-                <p class="text-slate-400 mb-1.5">{{ $article->visibility === 'public' ? 'Öffentlich' : 'Intern' }}</p>
+                <p class="text-slate-500 mb-1.5">{{ $article->visibility === 'public' ? 'Öffentlich' : 'Intern' }}</p>
                 <div class="flex gap-1.5">
                     <button type="button" wire:click="insert({{ $article->id }})" class="px-2 py-1 rounded bg-slatecalm-100 text-slate-700">In Antwort einfügen</button>
                     <button type="button" wire:click="markResolved({{ $article->id }})" class="px-2 py-1 rounded bg-calm-100 text-calm-800">Als Lösung markieren</button>

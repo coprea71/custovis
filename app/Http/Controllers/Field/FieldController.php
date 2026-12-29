@@ -12,6 +12,7 @@ use App\States\Appointment\AppointmentState;
 use App\States\Appointment\Cancelled;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -23,6 +24,12 @@ class FieldController extends Controller
 {
     private const DAYS_AHEAD = 1;
 
+    /** Buttons name what the technician does, not the state that follows. */
+    private const ACTIONS = [
+        'proposed' => 'Zurückgeben', 'scheduled' => 'Einplanen', 'en_route' => 'Losfahren',
+        'on_site' => 'Vor Ort angekommen', 'completed' => 'Einsatz abschließen', 'cancelled' => 'Einsatz stornieren',
+    ];
+
     public function show(Request $request): View
     {
         return view('field.app', ['technician' => $this->technician($request)]);
@@ -32,15 +39,24 @@ class FieldController extends Controller
     {
         $technician = $this->technician($request);
 
-        $appointments = $technician->appointments()
-            ->with(['ticket:id,subject,requester_name,requester_phone', 'checklists.items', 'delivery'])
-            ->whereNotState('state', Cancelled::class)
-            ->whereBetween('scheduled_start', [now()->startOfDay(), now()->addDays(self::DAYS_AHEAD)->endOfDay()])
-            ->orderBy('scheduled_start')
-            ->get();
+        // One snapshot: processed operations and their effects match, so nothing shows twice or jumps back.
+        [$processed, $appointments] = DB::transaction(function () use ($technician) {
+            $processed = FieldSyncOperation::query()->where('technician_profile_id', $technician->id)
+                ->latest('id')->limit(200)->pluck('operation_uuid');
+
+            $appointments = $technician->appointments()
+                ->with(['ticket:id,subject,requester_name,requester_phone', 'checklists.items', 'delivery', 'partsUsed', 'signatures'])
+                ->whereNotState('state', Cancelled::class)
+                ->whereBetween('scheduled_start', [now()->startOfDay(), now()->addDays(self::DAYS_AHEAD)->endOfDay()])
+                ->orderBy('scheduled_start')
+                ->get();
+
+            return [$processed, $appointments];
+        });
 
         return response()->json([
             'generated_at' => now()->toIso8601String(),
+            'processed_operations' => $processed,
             'location_consent' => $technician->location_tracking_consent,
             'appointments' => $appointments->map(fn (ServiceAppointment $appointment) => $this->present($appointment))->all(),
             'recent_results' => FieldSyncOperation::query()->where('technician_profile_id', $technician->id)
@@ -77,7 +93,11 @@ class FieldController extends Controller
             'state' => $appointment->stateKey(),
             'state_label' => $appointment->state->label(),
             'next_states' => collect($appointment->state->transitionableStates())
-                ->map(fn (string $class) => ['key' => AppointmentState::keyOf($class), 'label' => (new $class($appointment))->label()])
+                ->map(fn (string $class) => [
+                    'key' => AppointmentState::keyOf($class),
+                    'label' => (new $class($appointment))->label(),
+                    'action' => self::ACTIONS[AppointmentState::keyOf($class)],
+                ])
                 ->values(),
             'start' => $appointment->scheduled_start->toIso8601String(),
             'end' => $appointment->scheduled_end->toIso8601String(),
@@ -89,6 +109,8 @@ class FieldController extends Controller
             'checklist_items' => $appointment->checklists->flatMap->items
                 ->map(fn ($item) => $item->only(['id', 'label', 'checked']))->values(),
             'delivered' => $appointment->delivery?->delivered_at !== null,
+            'parts' => $appointment->partsUsed->map->only(['description', 'quantity', 'unit'])->values(),
+            'signed_by' => $appointment->signatures->where('context', 'checklist')->last()?->signer_name,
         ];
     }
 }

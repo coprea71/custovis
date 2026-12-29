@@ -8,6 +8,34 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-29
+
+### Sicherheit
+
+- **Bitte zeitnah aktualisieren:** Livewire behebt eine kritische Lücke, über die sich bei Listen mit Seitenblättern fremder Code ausführen lässt. Sie betrifft auch Version 0.18.0.
+- Außerdem aktualisiert: `egulias/email-validator`, `league/commonmark`, `masterminds/html5` und `nette/utils`.
+
+### Hinzugefügt
+
+- **Dateianhänge an Antworten:** Agenten und Portalkunden hängen bis zu 5 Dateien an (zusammen höchstens 15 MB). Bei E-Mail-Tickets gehen sie mit der Mail raus. Anhänge lassen sich in der Ticketansicht und im Portal herunterladen.
+- **Freie Anfragen im Kundenportal:** Ist unter **Administration → Service-Katalog** ein Team gewählt, können Kunden über **Etwas anderes** ein Anliegen ohne Katalogeintrag melden.
+- **Einrichtungs-Checkliste** mit den noch offenen Schritten.
+- Eigene deutsche Fehlerseiten sowie deutsche Meldungen bei Eingaben und Anmeldung.
+
+### Geändert
+
+- Der Code der Zwei-Faktor-Anmeldung wird nach der sechsten Ziffer automatisch gesendet.
+- Das Admin-Menü ist in Gruppen gegliedert.
+- Die Ticketliste zeigt beim Öffnen alle unerledigten Tickets und ist per Tastatur bedienbar.
+- Techniker-App: deutlichere Schaltflächen, Rückfrage vor dem Stornieren, erfasste und noch nicht übertragene Einträge sind sichtbar.
+- Migration ergänzt `ticket_messages.original_ticket_id` (**Administration → System** nach dem Update ausführen).
+
+### Behoben
+
+- Die Anonymisierung erfasst auch Betreffzeilen, Unterschriften aus Checklisten und vom Support angehängte Dateien. Bei zusammengeführten Tickets verschiedener Personen trifft sie nur die gewählte Person. Bei Zusammenführungen aus früheren Versionen zeigt sie die Ticketnummern zur Prüfung von Hand an.
+- Fehlerprotokolle von Hintergrundaufgaben enthalten keine Dateninhalte aus Datenbankfehlern mehr.
+- Techniker-App: Auf gemeinsam genutzten Geräten sieht und sendet niemand die Daten der vorherigen Person.
+
 ## [0.18.0] - 2026-12-28
 
 ### Hinzugefügt

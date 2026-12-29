@@ -48,9 +48,9 @@
         </label>
         @error('notes') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
         <div class="flex flex-wrap justify-end gap-2">
-            <button type="button" wire:click="deleteDraft" wire:confirm="Entwurf löschen? Übernommene Zeiten werden wieder freigegeben." class="px-4 py-2 bg-red-50 text-red-700 rounded-xl font-medium">Entwurf löschen</button>
+            <button type="button" wire:click="deleteDraft" data-confirm-label="Entwurf löschen" data-confirm-danger wire:confirm="Entwurf löschen? Übernommene Zeiten werden wieder freigegeben." class="px-4 py-2 bg-red-50 text-red-700 rounded-xl font-medium">Entwurf löschen</button>
             <button type="submit" class="px-4 py-2 bg-slatecalm-100 text-slate-700 rounded-xl font-medium">Speichern</button>
-            <button type="button" wire:click="issue" wire:confirm="Rechnung jetzt verbindlich ausstellen? Danach ist sie nicht mehr änderbar." class="px-4 py-2 bg-calm-600 hover:bg-calm-700 text-white rounded-xl font-medium">Ausstellen</button>
+            <button type="button" wire:click="issue" data-confirm-label="Ausstellen" wire:confirm="Rechnung jetzt verbindlich ausstellen? Danach ist sie nicht mehr änderbar." class="px-4 py-2 bg-calm-600 hover:bg-calm-700 text-white rounded-xl font-medium">Ausstellen</button>
         </div>
     </form>
 </div>

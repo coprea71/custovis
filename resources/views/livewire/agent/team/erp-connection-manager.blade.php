@@ -52,7 +52,7 @@
                 <label class="text-xs font-medium text-slate-600">{{ $type === 'odoo' ? 'API-Key' : 'Secret-Access-Key' }}</label>
                 <input type="password" wire:model="secret" autocomplete="new-password" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
                 @if ($editingId)
-                    <p class="text-[11px] text-slate-400 mt-1">Leer lassen, um die gespeicherten Zugangsdaten zu behalten. Bei geänderter URL Pflicht.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Leer lassen, um die gespeicherten Zugangsdaten zu behalten. Bei geänderter URL Pflicht.</p>
                 @endif
                 @error('secret') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
@@ -60,7 +60,7 @@
             <div class="md:col-span-2">
                 <label class="text-xs font-medium text-slate-600">Angezeigte Felder (je Zeile: feldname=Bezeichnung)</label>
                 <textarea wire:model="fieldMappingText" rows="4" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm font-mono"></textarea>
-                <p class="text-[11px] text-slate-400 mt-1">Nur diese Felder werden im ERP abgefragt und im Ticket angezeigt (Datenminimierung).</p>
+                <p class="text-[11px] text-slate-500 mt-1">Nur diese Felder werden im ERP abgefragt und im Ticket angezeigt (Datenminimierung).</p>
                 @error('fieldMappingText') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
 
@@ -97,7 +97,7 @@
                 @endif
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine Verbindung angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine Verbindung angelegt.</p>
         @endforelse
     </div>
 </div>

@@ -2,13 +2,15 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Middleware\ScrubDatabaseErrors;
 use App\Models\TechnicianProfile;
 use App\Services\FieldService\FieldSyncService;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 
-class ProcessFieldSyncJob implements ShouldQueue
+class ProcessFieldSyncJob implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
@@ -28,7 +30,7 @@ class ProcessFieldSyncJob implements ShouldQueue
      */
     public function middleware(): array
     {
-        return [(new WithoutOverlapping("field-sync-{$this->technician->id}"))->releaseAfter(5)];
+        return [new ScrubDatabaseErrors, (new WithoutOverlapping("field-sync-{$this->technician->id}"))->releaseAfter(5)];
     }
 
     public function handle(FieldSyncService $sync): void

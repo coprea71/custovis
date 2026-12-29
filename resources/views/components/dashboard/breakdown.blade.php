@@ -18,7 +18,7 @@
                 </div>
             </li>
         @empty
-            <li class="text-sm text-slate-400">Keine Daten.</li>
+            <li class="text-sm text-slate-500">Keine Daten.</li>
         @endforelse
     </ul>
 </div>

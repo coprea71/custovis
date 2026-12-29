@@ -9,25 +9,25 @@
                 <li wire:key="kb-{{ $item->id }}">
                     <a href="{{ route('agent.kb.show', $item) }}" class="block p-4 hover:bg-slatecalm-50 {{ $article?->id === $item->id ? 'bg-calm-50' : '' }}">
                         <p class="text-sm font-medium text-slatecalm-900">{{ $item->title }}</p>
-                        <p class="text-xs text-slate-400">{{ $item->category->name }} · {{ $item->visibility === 'public' ? 'Öffentlich' : 'Intern' }}</p>
+                        <p class="text-xs text-slate-500">{{ $item->category->name }} · {{ $item->visibility === 'public' ? 'Öffentlich' : 'Intern' }}</p>
                     </a>
                 </li>
             @empty
-                <li class="p-4 text-sm text-slate-400">Keine Artikel gefunden.</li>
+                <li class="p-4 text-sm text-slate-500">Keine Artikel gefunden.</li>
             @endforelse
         </ul>
     </section>
 
     <article class="flex-1 overflow-y-auto p-8 hidden md:block">
         @if ($article)
-            <p class="text-xs text-slate-400 mb-1">{{ $article->category->name }}</p>
+            <p class="text-xs text-slate-500 mb-1">{{ $article->category->name }}</p>
             <h2 class="text-2xl font-semibold text-slatecalm-900 mb-6">{{ $article->title }}</h2>
             <div class="prose-kb text-sm text-slate-700 space-y-3">{!! $article->bodyHtml() !!}</div>
             <div class="mt-8">
                 <livewire:knowledge-base.feedback-widget :article-id="$article->id" :key="'feedback-'.$article->id" />
             </div>
         @else
-            <p class="text-sm text-slate-400">Artikel auswählen.</p>
+            <p class="text-sm text-slate-500">Artikel auswählen.</p>
         @endif
     </article>
 </div>

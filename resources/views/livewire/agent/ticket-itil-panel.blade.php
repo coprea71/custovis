@@ -63,16 +63,16 @@
         @endif
     @endif
 
-    <div>
-        <h3 class="font-semibold text-slate-500 uppercase tracking-wide mb-1">Configuration Items</h3>
+    <div @class(['hidden' => $ticket->configurationItems->isEmpty() && $cis->isEmpty()])>
+        <h3 class="font-semibold text-slate-500 uppercase tracking-wide mb-1">Betroffene Systeme</h3>
         @foreach ($ticket->configurationItems as $ci)
-            <p class="flex justify-between">{{ $ci->name }} <span class="text-slate-400">{{ $ci->type }}</span>
-                <button type="button" wire:click="detachCi({{ $ci->id }})" class="text-slate-400 hover:text-red-600" aria-label="CI entfernen">&times;</button></p>
+            <p class="flex justify-between">{{ $ci->name }} <span class="text-slate-500">{{ $ci->type }}</span>
+                <button type="button" wire:click="detachCi({{ $ci->id }})" class="text-slate-500 hover:text-red-600" aria-label="System entfernen">&times;</button></p>
         @endforeach
         @if ($cis->isNotEmpty())
             <div class="flex gap-1 mt-1">
-                <select wire:model="ciId" aria-label="CI zuordnen" class="flex-1 border border-slatecalm-200 rounded-lg px-2 py-1">
-                    <option value="">CI zuordnen...</option>
+                <select wire:model="ciId" aria-label="System zuordnen" class="flex-1 border border-slatecalm-200 rounded-lg px-2 py-1">
+                    <option value="">System zuordnen...</option>
                     @foreach ($cis as $ci)<option value="{{ $ci->id }}">{{ $ci->name }}</option>@endforeach
                 </select>
                 <button type="button" wire:click="attachCi" class="px-2 rounded-lg bg-slatecalm-100">+</button>

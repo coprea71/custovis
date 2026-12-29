@@ -31,7 +31,7 @@
                 <div class="flex flex-wrap gap-2">
                     <button type="button" wire:click="downloadArchive" class="px-4 py-2 bg-calm-600 hover:bg-calm-700 text-white rounded-xl text-sm font-medium">ZIP-Datei herunterladen</button>
                     <button type="button" wire:click="downloadPassword" class="px-4 py-2 bg-slatecalm-100 hover:bg-slatecalm-200 text-slate-700 rounded-xl text-sm font-medium">Passwort-Datei herunterladen</button>
-                    <button type="button" wire:click="deleteStored" wire:confirm="Sicherung vom Server löschen? Vorher beide Dateien herunterladen." class="px-4 py-2 text-red-700 hover:bg-red-50 rounded-xl text-sm font-medium">Vom Server löschen</button>
+                    <button type="button" wire:click="deleteStored" data-confirm-label="Vom Server löschen" data-confirm-danger wire:confirm="Sicherung vom Server löschen? Vorher beide Dateien herunterladen." class="px-4 py-2 text-red-700 hover:bg-red-50 rounded-xl text-sm font-medium">Vom Server löschen</button>
                 </div>
                 <p class="text-xs text-slate-500">Nach dem Herunterladen vom Server löschen – die Sicherung enthält personenbezogene Daten.</p>
             </div>
@@ -63,7 +63,7 @@
             <div>
                 <label for="backup-directory" class="text-xs font-medium text-slate-600">Verzeichnis auf dem Server (absoluter Pfad)</label>
                 <input id="backup-directory" type="text" wire:model="scheduledDirectory" maxlength="500" placeholder="{{ $defaultDirectory }}" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm font-mono">
-                <p class="text-xs text-slate-400 mt-1">Leer lassen für das Standardverzeichnis.</p>
+                <p class="text-xs text-slate-500 mt-1">Leer lassen für das Standardverzeichnis.</p>
                 @error('scheduledDirectory') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
             <div>

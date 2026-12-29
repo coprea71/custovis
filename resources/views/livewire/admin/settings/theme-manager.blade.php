@@ -12,7 +12,7 @@
                     <div>
                         <p class="font-medium text-slatecalm-900">{{ $theme->name }}</p>
                         @if ($theme->is_default)
-                            <p class="text-xs text-slate-400">Standard</p>
+                            <p class="text-xs text-slate-500">Standard</p>
                         @endif
                     </div>
                     @if ($theme->id === $activeThemeId)
@@ -23,7 +23,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-sm text-slate-400">Keine gültigen Themes gefunden.</p>
+            <p class="text-sm text-slate-500">Keine gültigen Themes gefunden.</p>
         @endforelse
     </div>
 </div>

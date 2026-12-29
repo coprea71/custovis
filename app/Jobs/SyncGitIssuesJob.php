@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\GitIssueConnection;
 use App\Services\GitIssueImportService;
 use App\Support\PublicHost;
+use App\Support\ScrubbedException;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Http\Client\PendingRequest;
@@ -37,7 +38,7 @@ class SyncGitIssuesJob implements ShouldQueue
 
             $this->gitConnection->update(['last_synced_at' => now()]);
         } catch (Throwable $e) {
-            Log::error("SyncGitIssuesJob: failed for connection [{$this->gitConnection->id}]: {$e->getMessage()}");
+            Log::error("SyncGitIssuesJob: failed for connection [{$this->gitConnection->id}]: ".ScrubbedException::from($e)->getMessage());
         }
     }
 

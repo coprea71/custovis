@@ -19,7 +19,7 @@
                     <p class="font-medium text-slatecalm-900">{{ $item->title }}</p>
                 </a>
             @empty
-                <p class="p-4 text-sm text-slate-400">Keine passenden Artikel gefunden.</p>
+                <p class="p-4 text-sm text-slate-500">Keine passenden Artikel gefunden.</p>
             @endforelse
         </div>
     @endif

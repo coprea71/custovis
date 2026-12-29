@@ -25,11 +25,11 @@
                     @endforeach
                 </select>
             </label>
-            <label class="md:col-span-3">Betreff<input type="text" wire:model="form.subject" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
+            <label class="md:col-span-3">Betreff (Pflicht)<input type="text" aria-required="true" wire:model="form.subject" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
             <label>Anfragende/r<input type="text" wire:model="form.requester_name" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
             <label>E-Mail<input type="email" wire:model="form.requester_email" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
             <label>Telefon<input type="tel" wire:model="form.requester_phone" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
-            <label class="md:col-span-3">Beschreibung<textarea wire:model="form.body" rows="6" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></textarea></label>
+            <label class="md:col-span-3">Beschreibung (Pflicht)<textarea aria-required="true" wire:model="form.body" rows="6" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></textarea></label>
         </div>
 
         <p class="text-xs text-red-600">{{ $errors->first('form.*') }}</p>

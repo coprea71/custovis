@@ -32,11 +32,27 @@ class ApplyRetentionPolicies extends Command
         $anonymised = 0;
 
         if ($ticketDays > 0) {
-            Ticket::query()->where('status', 'closed')->where('closed_at', '<', now()->subDays($ticketDays))
-                ->where(fn ($query) => $query->whereNull('requester_name')->orWhere('requester_name', '!=', GdprService::PLACEHOLDER))
-                ->each(function (Ticket $ticket) use ($gdpr, &$anonymised) {
+            $expired = now()->subDays($ticketDays);
+            $done = [];
+
+            // eachById: the loop changes the columns it filters on.
+            Ticket::query()->where('status', 'closed')->where('closed_at', '<', $expired)
+                ->where(fn ($query) => $query->whereNull('requester_name')->orWhere('requester_name', '!=', GdprService::PLACEHOLDER)
+                    ->orWhere('subject', '!=', GdprService::PLACEHOLDER))
+                ->eachById(function (Ticket $ticket) use ($gdpr, $expired, &$done, &$anonymised) {
+                    if (in_array($ticket->id, $done, true)) {
+                        return;
+                    }
+
+                    $group = $gdpr->mergeGroup($ticket);
+                    // A merged group expires as a whole; a reply can reopen any of its tickets.
+                    if ($group->contains(fn (Ticket $member) => $member->status !== 'closed' || $member->closed_at === null || $member->closed_at >= $expired)) {
+                        return;
+                    }
+
                     $gdpr->anonymizeTicket($ticket);
-                    $anonymised++;
+                    $done = [...$done, ...$group->pluck('id')->all()];
+                    $anonymised += $group->count();
                 });
         }
 

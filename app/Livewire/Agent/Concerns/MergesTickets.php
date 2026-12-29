@@ -66,6 +66,15 @@ trait MergesTickets
         $this->selectTicket($target->id);
     }
 
+    /** A requester that cannot be identified counts as a different person. */
+    public function mixesRequesters(): bool
+    {
+        return Ticket::query()->visibleTo(auth()->user())->whereIn('id', $this->mergeIds())
+            ->get(['id', 'customer_id', 'requester_email', 'requester_phone'])
+            ->map(fn (Ticket $ticket) => $ticket->customer_id ? 'c'.$ticket->customer_id : ($ticket->requester_email ?: $ticket->requester_phone ?: 't'.$ticket->id))
+            ->unique()->count() > 1;
+    }
+
     /**
      * @return list<int>
      */

@@ -14,12 +14,12 @@
                 @unless ($readOnly)
                     <div class="flex gap-2 shrink-0 text-xs">
                         <button type="button" wire:click="edit({{ $response->id }})" class="px-3 py-1.5 rounded-lg bg-slatecalm-100 text-slate-700">Bearbeiten</button>
-                        <button type="button" wire:click="delete({{ $response->id }})" wire:confirm="Textbaustein löschen?" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700">Löschen</button>
+                        <button type="button" wire:click="delete({{ $response->id }})" data-confirm-label="Löschen" data-confirm-danger wire:confirm="Textbaustein löschen?" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700">Löschen</button>
                     </div>
                 @endunless
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine Textbausteine.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine Textbausteine.</p>
         @endforelse
     </div>
 

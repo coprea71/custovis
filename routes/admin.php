@@ -34,7 +34,8 @@ Route::middleware(['auth:web'])->group(function () {
     Route::get('/sla', SlaManager::class)->name('sla');
     Route::get('/cmdb', CmdbManager::class)->middleware('module:cmdb')->name('cmdb');
     Route::get('/mailboxes', MailboxManager::class)->name('mailboxes.index');
-    Route::get('/service-catalog', ServiceCatalogManager::class)->middleware('module:service-catalog')->name('service-catalog.index');
+    // No module guard: the team for free portal requests is set here even without the catalog.
+    Route::get('/service-catalog', ServiceCatalogManager::class)->name('service-catalog.index');
     Route::get('/knowledge-base', ArticleIndex::class)->middleware('module:knowledge-base')->name('kb.articles.index');
     Route::get('/knowledge-base/categories', CategoryManager::class)->middleware('module:knowledge-base')->name('kb.categories');
     Route::get('/knowledge-base/articles/create', ArticleEditor::class)->middleware('module:knowledge-base')->name('kb.articles.create');

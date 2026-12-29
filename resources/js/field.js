@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import { store } from './field-store';
+import { claimDevice } from './field-cleanup';
 
 // Technician PWA (14.md): works offline. Every action is applied locally
 // first and queued in IndexedDB; the queue is sent to /field/sync whenever
@@ -7,6 +8,8 @@ import { store } from './field-store';
 // day data is reloaded, so conflicting local changes are overwritten.
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]').content;
+const userId = () => document.querySelector('meta[name="user-id"]').content;
+const own = (key) => `${key}:${userId()}`;
 
 Alpine.data('fieldApp', () => ({
     appointments: [],
@@ -18,13 +21,30 @@ Alpine.data('fieldApp', () => ({
     lastSync: null,
     notices: [],
     hint: '',
+    cancelling: null,
+    // Changes the server has not processed yet (queued job); shown on top of its data.
+    unconfirmed: [],
+    loads: 0,
 
     async init() {
-        this.queue = (await store.get('queue')) ?? [];
+        await claimDevice(userId());
+        this.queue = (await store.get(own('queue'))) ?? [];
+        this.unconfirmed = (await store.get(own('unconfirmed'))) ?? [];
         window.addEventListener('online', () => { this.online = true; this.flush(); });
         window.addEventListener('offline', () => { this.online = false; });
         await this.load();
+        await this.adoptLegacyQueue();
         this.flush();
+    },
+
+    // Entries of an older version go to the technician whose appointments they name.
+    async adoptLegacyQueue() {
+        const legacy = (await store.get('queue')) ?? [];
+        const mine = legacy.filter((op) => this.appointments.some((a) => a.id === op.appointment_id));
+        if (mine.length === 0) return;
+        this.queue.push(...mine);
+        await store.set(own('queue'), JSON.parse(JSON.stringify(this.queue)));
+        await store.set('queue', legacy.filter((op) => !mine.includes(op)));
     },
 
     get selected() {
@@ -32,35 +52,79 @@ Alpine.data('fieldApp', () => ({
     },
 
     async load() {
+        // A slower, older response must not overwrite a newer one.
+        const request = ++this.loads;
         try {
             const response = await fetch('/field/today', { headers: { Accept: 'application/json' }, credentials: 'same-origin' });
             if (!response.ok) throw new Error(response.status);
             const data = await response.json();
-            await store.set('today', data);
+            if (request !== this.loads) return;
+            await store.set(own('today'), data);
             this.apply(data);
         } catch {
-            const cached = await store.get('today');
-            if (cached) this.apply(cached);
+            const cached = await store.get(own('today'));
+            if (cached && request === this.loads) this.apply(cached);
         }
     },
 
+    partsFor(appointment) {
+        const pending = this.unconfirmed.filter((op) => op.type === 'part' && op.appointment_id === appointment.id);
+        return [...(appointment.parts ?? []), ...pending.map((op) => op.payload)];
+    },
+
+    signedBy(appointment) {
+        const pending = this.unconfirmed.filter((op) => op.type === 'signature' && op.appointment_id === appointment.id);
+        return pending.at(-1)?.payload.signer_name ?? appointment.signed_by;
+    },
+
+    isPending(appointment) {
+        return this.unconfirmed.some((op) => op.type === 'signature' && op.appointment_id === appointment.id);
+    },
+
     apply(data) {
+        const processed = data.processed_operations ?? [];
+        this.unconfirmed = this.unconfirmed.filter((op) => !processed.includes(op.id));
+        store.set(own('unconfirmed'), JSON.parse(JSON.stringify(this.unconfirmed)));
         this.appointments = data.appointments;
+        this.unconfirmed.forEach((op) => this.overlay(op));
         this.locationConsent = data.location_consent;
         this.lastSync = data.generated_at;
         this.notices = data.recent_results ?? [];
     },
 
-    async enqueue(type, appointmentId, payload) {
-        this.queue.push({ id: crypto.randomUUID(), type, appointment_id: appointmentId, payload });
-        await store.set('queue', JSON.parse(JSON.stringify(this.queue)));
-        await store.set('today', { appointments: this.appointments, location_consent: this.locationConsent, generated_at: this.lastSync });
+    // Material and signatures are listed by partsFor()/signedBy() instead, so they never double.
+    overlay(op) {
+        const appointment = this.appointments.find((a) => a.id === op.appointment_id);
+        if (!appointment) return;
+        if (op.type === 'status') Object.assign(appointment, { state: op.payload.to, state_label: op.payload.label, next_states: [] });
+        if (op.type === 'delivery') appointment.delivered = true;
+        if (op.type === 'checklist_item') {
+            const item = appointment.checklist_items.find((i) => i.id === op.payload.item_id);
+            if (item) item.checked = op.payload.checked;
+        }
+    },
+
+    async enqueue(type, appointmentId, payload, shownPayload = null) {
+        const id = crypto.randomUUID();
+        this.queue.push({ id, type, appointment_id: appointmentId, payload });
+        // Listed before the first await: a reload in between would show the old state.
+        if (type !== 'location') {
+            // Images and recipient data stay out of this second copy.
+            const shown = shownPayload ?? { signature: { signer_name: payload.signer_name }, delivery: {} }[type] ?? payload;
+            this.unconfirmed.push({ id, type, appointment_id: appointmentId, payload: shown });
+        }
+        // Queue first: nothing may be kept as saved that would never be sent.
+        await store.set(own('queue'), JSON.parse(JSON.stringify(this.queue)));
+        await store.set(own('unconfirmed'), JSON.parse(JSON.stringify(this.unconfirmed)));
+        // Alpine proxies cannot be stored in IndexedDB; a throw here would skip the flush below.
+        await store.set(own('today'), JSON.parse(JSON.stringify({ appointments: this.appointments, location_consent: this.locationConsent, generated_at: this.lastSync })));
         this.flush();
     },
 
     async flush() {
         if (!this.online || this.syncing || this.queue.length === 0) return;
         this.syncing = true;
+        let sent = false;
         try {
             const response = await fetch('/field/sync', {
                 method: 'POST',
@@ -71,18 +135,33 @@ Alpine.data('fieldApp', () => ({
             if (response.status === 202) {
                 const { accepted } = await response.json();
                 this.queue = this.queue.filter((op) => !accepted.includes(op.id));
-                await store.set('queue', JSON.parse(JSON.stringify(this.queue)));
+                await store.set(own('queue'), JSON.parse(JSON.stringify(this.queue)));
                 await this.load();
+                sent = accepted.length > 0;
             }
         } catch {
             // still offline or server unreachable: keep the queue for the next attempt
         } finally {
             this.syncing = false;
         }
+        if (sent) this.flush();
+    },
+
+    requestState(appointment, next) {
+        if (next.key === 'cancelled') {
+            this.cancelling = { appointment, next };
+            return;
+        }
+        this.changeState(appointment, next);
+    },
+
+    confirmCancel() {
+        this.changeState(this.cancelling.appointment, this.cancelling.next);
+        this.cancelling = null;
     },
 
     changeState(appointment, next) {
-        this.enqueue('status', appointment.id, { from: appointment.state, to: next.key });
+        this.enqueue('status', appointment.id, { from: appointment.state, to: next.key }, { to: next.key, label: next.label });
         appointment.state = next.key;
         appointment.state_label = next.label;
         appointment.next_states = [];

@@ -1,6 +1,7 @@
 <x-layouts.app title="Techniker" :scripts="false">
     <x-slot:head>
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="user-id" content="{{ $technician->user_id }}">
         <meta name="theme-color" content="#3D5E50">
         <link rel="manifest" href="/field-manifest.webmanifest">
         @vite(['resources/js/field.js'])
@@ -35,7 +36,7 @@
                     <p class="text-xs text-ocean-700 mt-1" x-show="appointment.kind === 'delivery'">Warenauslieferung</p>
                 </button>
             </template>
-            <p x-show="appointments.length === 0" class="text-sm text-slate-400">Heute keine Einsätze.</p>
+            <p x-show="appointments.length === 0" class="text-sm text-slate-500">Heute keine Einsätze.</p>
         </main>
 
         {{-- Appointment detail --}}
@@ -52,7 +53,8 @@
                     <p class="text-sm">Status: <strong x-text="selected.state_label"></strong></p>
                     <div class="flex flex-wrap gap-2">
                         <template x-for="next in selected.next_states" :key="next.key">
-                            <button type="button" @click="changeState(selected, next)" class="px-3 py-2 rounded-xl text-sm font-medium bg-calm-600 text-white" x-text="next.label"></button>
+                            <button type="button" @click="requestState(selected, next)" class="px-4 py-2.5 rounded-xl text-sm font-medium"
+                                :class="next.key === 'cancelled' ? 'ml-auto bg-red-50 text-red-700' : 'bg-calm-600 text-white'" x-text="next.action ?? next.label"></button>
                         </template>
                     </div>
                 </section>
@@ -69,17 +71,24 @@
 
                 <section class="bg-white border border-slatecalm-200 rounded-2xl p-4">
                     <h2 class="text-sm font-semibold text-slatecalm-900 mb-2">Material / Ersatzteile</h2>
+                    <ul class="mb-2 space-y-1 text-sm" x-show="partsFor(selected).length">
+                        <template x-for="(part, index) in partsFor(selected)" :key="index">
+                            <li x-text="part.quantity + ' ' + part.unit + ' · ' + part.description"></li>
+                        </template>
+                    </ul>
                     <form @submit.prevent="addPart(selected, $el)" class="flex gap-2">
-                        <input name="description" placeholder="Bezeichnung" class="flex-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
-                        <input name="quantity" type="number" step="0.01" min="0.01" value="1" class="w-20 border border-slatecalm-200 rounded-xl px-2 py-2 text-sm">
-                        <button class="px-3 py-2 rounded-xl text-sm bg-slatecalm-100">+</button>
+                        <input name="description" placeholder="Bezeichnung" aria-label="Bezeichnung" class="min-w-0 flex-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <input name="quantity" aria-label="Menge" type="number" step="0.01" min="0.01" value="1" class="w-20 border border-slatecalm-200 rounded-xl px-2 py-2 text-sm">
+                        <button class="px-3 py-2 rounded-xl text-sm bg-slatecalm-100">Hinzufügen</button>
                     </form>
                 </section>
 
                 <section class="bg-white border border-slatecalm-200 rounded-2xl p-4" x-show="selected.kind !== 'delivery'">
                     <h2 class="text-sm font-semibold text-slatecalm-900 mb-2">Kundenunterschrift</h2>
+                    <p role="status" class="mb-2 rounded-lg bg-calm-50 px-3 py-2 text-sm text-calm-800" x-show="signedBy(selected)"
+                        x-text="'Unterschrift gespeichert: ' + signedBy(selected) + (isPending(selected) ? ' (wird übertragen)' : '')"></p>
                     <form @submit.prevent="sign(selected, $el, $refs.signPad)" class="space-y-2">
-                        <input name="signer_name" placeholder="Name des Kunden" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <input name="signer_name" placeholder="Name des Kunden" aria-label="Name des Kunden" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
                         <canvas x-ref="signPad" x-signature-pad width="600" height="200" class="w-full border border-slatecalm-200 rounded-xl touch-none"></canvas>
                         <div class="flex justify-between">
                             <button type="button" @click="clearSignaturePad($refs.signPad)" class="text-xs text-slate-500">Löschen</button>
@@ -92,11 +101,11 @@
                     <h2 class="text-sm font-semibold text-slatecalm-900 mb-2">Warenauslieferung</h2>
                     <p x-show="selected.delivered" class="text-sm text-calm-700">Empfang bestätigt.</p>
                     <form x-show="!selected.delivered" @submit.prevent="deliver(selected, $el, $refs.deliveryPad)" class="space-y-2">
-                        <input name="delivery_note_number" placeholder="Lieferscheinnummer *" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
-                        <textarea name="items_text" rows="2" placeholder="Positionen (optional, zusätzlich zu erfasstem Material)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm"></textarea>
-                        <input name="recipient_name" placeholder="Name des Empfängers *" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
-                        <input name="recipient_email" type="email" placeholder="E-Mail (optional)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
-                        <input name="recipient_phone" type="tel" placeholder="Telefon (optional)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <input name="delivery_note_number" placeholder="Lieferscheinnummer *" aria-label="Lieferscheinnummer (Pflicht)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <textarea name="items_text" aria-label="Positionen" rows="2" placeholder="Positionen (optional, zusätzlich zu erfasstem Material)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm"></textarea>
+                        <input name="recipient_name" placeholder="Name des Empfängers *" aria-label="Name des Empfängers (Pflicht)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <input name="recipient_email" aria-label="E-Mail des Empfängers" type="email" placeholder="E-Mail (optional)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
+                        <input name="recipient_phone" aria-label="Telefon des Empfängers" type="tel" placeholder="Telefon (optional)" class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
                         <canvas x-ref="deliveryPad" x-signature-pad width="600" height="200" class="w-full border border-slatecalm-200 rounded-xl touch-none"></canvas>
                         <div class="flex justify-between">
                             <button type="button" @click="clearSignaturePad($refs.deliveryPad)" class="text-xs text-slate-500">Löschen</button>
@@ -106,6 +115,17 @@
                 </section>
             </main>
         </template>
+
+        <div x-show="cancelling" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" @click.self="cancelling = null" @keydown.escape.window="cancelling = null">
+            <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="field-cancel-title">
+                <h2 id="field-cancel-title" class="font-semibold text-slatecalm-900">Einsatz wirklich stornieren?</h2>
+                <p class="text-sm text-slate-600">Er verschwindet aus Ihrer Tagesliste. Zurücknehmen können Sie das hier nicht.</p>
+                <div class="flex justify-end gap-2">
+                    <button type="button" @click="cancelling = null" class="text-sm px-4 py-2 rounded-xl bg-slatecalm-100 text-slate-700">Behalten</button>
+                    <button type="button" @click="confirmCancel()" class="text-sm px-4 py-2 rounded-xl bg-red-600 text-white font-medium">Einsatz stornieren</button>
+                </div>
+            </div>
+        </div>
 
         <div x-show="hint" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" @click.self="hint = ''" @keydown.escape.window="hint = ''">
             <div class="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 space-y-4" role="alertdialog" aria-modal="true" aria-labelledby="field-hint-title" aria-describedby="field-hint-message">

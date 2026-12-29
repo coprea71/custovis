@@ -56,7 +56,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="p-3 text-slate-400">Noch keine Positionen.</td></tr>
+                    <tr><td colspan="6" class="p-3 text-slate-500">Noch keine Positionen.</td></tr>
                 @endforelse
             </tbody>
             <tfoot class="text-sm">
@@ -76,14 +76,14 @@
             <a href="{{ route('agent.team.invoices.file', [$team, $invoice, 'pdf']) }}" class="px-4 py-2 rounded-xl bg-slatecalm-100 text-slate-700 font-medium">PDF (ZUGFeRD)</a>
             <a href="{{ route('agent.team.invoices.file', [$team, $invoice, 'xml']) }}" class="px-4 py-2 rounded-xl bg-slatecalm-100 text-slate-700 font-medium">XML (XRechnung)</a>
             @unless ($readOnly)
-                <button type="button" wire:click="send" wire:confirm="Rechnung an {{ $invoice->buyer['email'] }} senden?" class="px-4 py-2 rounded-xl bg-calm-600 hover:bg-calm-700 text-white font-medium">
+                <button type="button" wire:click="send" data-confirm-label="Rechnung senden" wire:confirm="Rechnung an {{ $invoice->buyer['email'] }} senden?" class="px-4 py-2 rounded-xl bg-calm-600 hover:bg-calm-700 text-white font-medium">
                     {{ $invoice->sent_at ? 'Erneut senden' : 'Per E-Mail senden' }}
                 </button>
                 @if ($invoice->status === 'issued' && ! $invoice->isCancellation())
                     @unless ($invoice->paid_at)
                         <button type="button" wire:click="markPaid" class="px-4 py-2 rounded-xl bg-slatecalm-100 text-slate-700 font-medium">Als bezahlt markieren</button>
                     @endunless
-                    <button type="button" wire:click="cancel" wire:confirm="Rechnung stornieren? Es wird eine Stornorechnung mit eigener Nummer erstellt." class="px-4 py-2 rounded-xl bg-red-50 text-red-700 font-medium">Stornieren</button>
+                    <button type="button" wire:click="cancel" data-confirm-label="Rechnung stornieren" data-confirm-danger wire:confirm="Rechnung stornieren? Es wird eine Stornorechnung mit eigener Nummer erstellt." class="px-4 py-2 rounded-xl bg-red-50 text-red-700 font-medium">Stornieren</button>
                 @endif
             @endunless
         </div>

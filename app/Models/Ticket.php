@@ -150,6 +150,28 @@ class Ticket extends Model
     }
 
     /**
+     * Adds last_public_direction: who wrote the latest message the customer
+     * can see, ignoring automatic mails.
+     *
+     * @param  Builder<Ticket>  $query
+     */
+    public function scopeWithLastPublicDirection(Builder $query): void
+    {
+        $query->addSelect(['last_public_direction' => TicketMessage::query()->select('direction')
+            ->whereColumn('ticket_id', 'tickets.id')
+            ->where('visibility', TicketMessage::VISIBILITY_PUBLIC)
+            ->where('automatic', false)
+            ->latest('id')
+            ->limit(1)]);
+    }
+
+    /** Needs withLastPublicDirection(). */
+    public function awaitsCustomer(): bool
+    {
+        return $this->status === 'pending' && $this->last_public_direction === 'outgoing';
+    }
+
+    /**
      * Customer e-mails are stored lower-cased; normalising here keeps the
      * exact-match lookups (linking, portal policy) independent of how a mail
      * client or API caller spelled the address.

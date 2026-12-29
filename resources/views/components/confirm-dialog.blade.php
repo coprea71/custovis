@@ -5,8 +5,8 @@
             <h2 id="confirm-dialog-title" class="font-semibold text-slatecalm-900">Bitte bestätigen</h2>
             <p id="confirm-dialog-message" class="text-sm text-slate-600 whitespace-pre-line" x-text="message"></p>
             <div class="flex justify-end gap-2">
-                <button type="button" @click="cancel()" class="text-sm px-4 py-2 rounded-xl bg-slatecalm-100 hover:bg-slatecalm-200 text-slate-700">Abbrechen</button>
-                <button type="button" x-ref="confirm" @click="confirm()" class="text-sm px-4 py-2 rounded-xl bg-calm-600 hover:bg-calm-700 text-white font-medium">Bestätigen</button>
+                <button type="button" x-ref="cancel" @click="cancel()" class="text-sm px-4 py-2 rounded-xl bg-slatecalm-100 hover:bg-slatecalm-200 text-slate-700">Abbrechen</button>
+                <button type="button" x-ref="confirm" @click="confirm()" class="text-sm px-4 py-2 rounded-xl text-white font-medium" :class="danger ? 'bg-red-600 hover:bg-red-700' : 'bg-calm-600 hover:bg-calm-700'" x-text="label">Bestätigen</button>
             </div>
         </div>
     </div>

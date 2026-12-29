@@ -9,10 +9,10 @@
             @forelse ($teams as $item)
                 <button type="button" wire:key="t-{{ $item->id }}" wire:click="select({{ $item->id }})"
                         class="w-full text-left px-3 py-2 rounded-lg text-sm flex justify-between {{ $selectedId === $item->id ? 'bg-calm-100 text-calm-800' : 'hover:bg-slatecalm-100' }}">
-                    <span>{{ $item->name }}</span><span class="text-xs text-slate-400">{{ $item->users_count }}</span>
+                    <span>{{ $item->name }}</span><span class="text-xs text-slate-500">{{ $item->users_count }}</span>
                 </button>
             @empty
-                <p class="p-2 text-sm text-slate-400">Noch keine Teams.</p>
+                <p class="p-2 text-sm text-slate-500">Noch keine Teams.</p>
             @endforelse
         </section>
 
@@ -37,18 +37,18 @@
                     <h2 class="font-semibold text-slatecalm-900">Mitglieder</h2>
                     @forelse ($team->users as $member)
                         <div wire:key="m-{{ $member->id }}" class="flex flex-wrap items-center justify-between gap-2">
-                            <span>{{ $member->name }} <span class="text-xs text-slate-400">{{ $member->email }}</span></span>
+                            <span>{{ $member->name }} <span class="text-xs text-slate-500">{{ $member->email }}</span></span>
                             <span class="flex items-center gap-2">
                                 <select wire:change="changeRole({{ $member->id }}, $event.target.value)" aria-label="Rolle im Team" class="border border-slatecalm-200 rounded-lg px-2 py-1 text-xs">
                                     @foreach (\App\Livewire\Admin\TeamManager::TEAM_ROLES as $key => $label)
                                         <option value="{{ $key }}" @selected($member->pivot->role_in_team === $key)>{{ $label }}</option>
                                     @endforeach
                                 </select>
-                                <button type="button" wire:click="removeMember({{ $member->id }})" wire:confirm="Aus dem Team entfernen?" class="text-xs text-red-600">Entfernen</button>
+                                <button type="button" wire:click="removeMember({{ $member->id }})" data-confirm-label="Entfernen" data-confirm-danger wire:confirm="Aus dem Team entfernen?" class="text-xs text-red-600">Entfernen</button>
                             </span>
                         </div>
                     @empty
-                        <p class="text-slate-400">Noch keine Mitglieder.</p>
+                        <p class="text-slate-500">Noch keine Mitglieder.</p>
                     @endforelse
 
                     <div class="flex flex-wrap gap-2 pt-3 border-t border-slatecalm-200">

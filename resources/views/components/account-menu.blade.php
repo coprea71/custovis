@@ -9,7 +9,7 @@
     @elseif ($area === 'admin')
         <a href="{{ route('agent.tickets.index') }}" class="py-1.5 md:py-0 text-slate-500 hover:text-calm-700">Agenten-Bereich</a>
     @endif
-    <form method="POST" action="{{ route('logout') }}">
+    <form method="POST" action="{{ route('logout') }}" data-field-logout="{{ $user->id }}">
         @csrf
         <button type="submit" class="py-1.5 md:py-0 text-slate-500 hover:text-red-600">Abmelden</button>
     </form>

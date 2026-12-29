@@ -15,6 +15,6 @@
         @if ($appointment->technician_profile_id)
             <button type="button" wire:click="unassign({{ $appointment->id }})" class="text-slate-500 hover:underline">Zurücknehmen</button>
         @endif
-        <button type="button" wire:click="cancel({{ $appointment->id }})" wire:confirm="Einsatz stornieren?" class="text-red-600 hover:underline">Stornieren</button>
+        <button type="button" wire:click="cancel({{ $appointment->id }})" data-confirm-label="Einsatz stornieren" data-confirm-danger wire:confirm="Einsatz stornieren?" class="text-red-600 hover:underline">Stornieren</button>
     </div>
 </div>

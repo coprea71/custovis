@@ -9,7 +9,7 @@
             </div>
         @endforeach
     </div>
-    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+    <div class="flex justify-between text-[11px] text-slate-500 mt-1">
         <span>{{ \Illuminate\Support\Carbon::parse(array_key_first($series))->format('d.m.') }}</span>
         <span>{{ \Illuminate\Support\Carbon::parse(array_key_last($series))->format('d.m.') }}</span>
     </div>

@@ -11,4 +11,4 @@
 ## Gut zu wissen
 
 - Steht dort „Derzeit sind keine Leistungen im Service-Katalog freigeschaltet“, wenden Sie sich bitte per E-Mail an unseren Support.
-- Bei Störungen oder Fragen, die zu keiner Leistung passen, schreiben Sie uns eine E-Mail von der Adresse, mit der Sie im Portal angemeldet sind. Auch diese Anfragen sehen Sie anschließend unter **Meine Anfragen**.
+- Bei Störungen oder Fragen, die zu keiner Leistung passen, wählen Sie **Etwas anderes** und tragen einen **Betreff** ein. Wird diese Auswahl nicht angezeigt, schreiben Sie uns eine E-Mail von der Adresse, mit der Sie im Portal angemeldet sind.

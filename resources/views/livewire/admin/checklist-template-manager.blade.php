@@ -11,10 +11,10 @@
                     <p class="font-medium text-slatecalm-900">{{ $template->name }}</p>
                     <p class="text-xs text-slate-500">{{ $template->items->pluck('label')->join(' · ') }}</p>
                 </div>
-                <button type="button" wire:click="delete({{ $template->id }})" wire:confirm="Vorlage löschen? Bereits kopierte Checklisten bleiben erhalten." class="text-xs text-red-600 shrink-0">Löschen</button>
+                <button type="button" wire:click="delete({{ $template->id }})" data-confirm-label="Vorlage löschen" data-confirm-danger wire:confirm="Vorlage löschen? Bereits kopierte Checklisten bleiben erhalten." class="text-xs text-red-600 shrink-0">Löschen</button>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine Vorlagen.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine Vorlagen.</p>
         @endforelse
     </div>
 

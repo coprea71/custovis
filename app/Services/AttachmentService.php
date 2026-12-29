@@ -7,6 +7,8 @@ use App\Models\TicketMessage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
 
 /**
  * Shared attachment storage used by every channel that produces ticket
@@ -19,7 +21,15 @@ class AttachmentService
 
     public function storeUploadedFile(TicketMessage $message, UploadedFile $file): TicketAttachment
     {
-        return $message->attachments()->create($this->store($file, $this->directoryFor($message)));
+        $data = $this->store($file, $this->directoryFor($message));
+
+        try {
+            return $message->attachments()->create($data);
+        } catch (Throwable $e) {
+            Storage::disk($data['disk'])->delete($data['path']);
+
+            throw $e;
+        }
     }
 
     /**
@@ -27,11 +37,19 @@ class AttachmentService
      */
     public function store(UploadedFile $file, string $directory): array
     {
+        $path = $file->store($directory, self::DISK);
+
+        // The disk does not throw, and Livewire returns a path even if the write failed.
+        if (! $path || ! Storage::disk(self::DISK)->exists($path)) {
+            throw new RuntimeException('Der Anhang konnte nicht gespeichert werden.');
+        }
+
         return [
             'disk' => self::DISK,
-            'path' => $file->store($directory, self::DISK),
+            'path' => $path,
             'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $file->getClientMimeType(),
+            // Detected from the content: Livewire uploads carry no client type.
+            'mime_type' => $file->getMimeType(),
             'size_bytes' => $file->getSize(),
         ];
     }

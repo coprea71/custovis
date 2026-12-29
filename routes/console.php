@@ -4,15 +4,21 @@ use App\Jobs\FetchMailboxJob;
 use App\Jobs\SyncGitIssuesJob;
 use App\Models\GitIssueConnection;
 use App\Models\Mailbox;
+use App\Models\Setting;
 use App\Services\Backup\ScheduledBackup;
 use App\Services\Update\UpdateChecker;
+use App\Support\SetupChecklist;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Schedule::call(fn () => Setting::write(SetupChecklist::HEARTBEAT_KEY, now()->toIso8601String()))
+    ->everyMinute()->name('scheduler:heartbeat');
 
 Schedule::call(function () {
     Mailbox::query()->where('active', true)->each(
@@ -31,6 +37,17 @@ Schedule::call(function () {
         ->whereNull('revoked_at')
         ->each(fn (GitIssueConnection $connection) => SyncGitIssuesJob::dispatch($connection));
 })->everyFiveMinutes()->name('git-issues:sync');
+
+// Livewire only tidies up after a later upload; abandoned files must not stay on quiet installations.
+Schedule::call(function () {
+    $disk = FileUploadConfiguration::storage();
+
+    foreach ($disk->allFiles(FileUploadConfiguration::path()) as $file) {
+        if ($disk->lastModified($file) < now()->subDay()->getTimestamp()) {
+            $disk->delete($file);
+        }
+    }
+})->daily()->name('uploads:prune-temporary');
 
 Schedule::command('chat:prune')->daily()->name('chat:prune');
 

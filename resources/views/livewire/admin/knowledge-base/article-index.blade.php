@@ -14,14 +14,14 @@
             <a wire:key="article-{{ $article->id }}" href="{{ route('admin.kb.articles.edit', $article) }}" class="p-4 flex items-center justify-between hover:bg-slatecalm-50">
                 <div>
                     <p class="font-medium text-slatecalm-900">{{ $article->title }}</p>
-                    <p class="text-xs text-slate-400">{{ $article->category->name }} · aktualisiert {{ $article->updated_at->format('d.m.Y H:i') }}</p>
+                    <p class="text-xs text-slate-500">{{ $article->category->name }} · aktualisiert {{ $article->updated_at->format('d.m.Y H:i') }}</p>
                 </div>
                 <span class="text-xs px-2.5 py-1 rounded-lg {{ $article->visibility === 'public' ? 'bg-ocean-50 text-ocean-700' : 'bg-slatecalm-100 text-slate-500' }}">
                     {{ $article->visibility === 'public' ? 'Öffentlich' : 'Intern' }}
                 </span>
             </a>
         @empty
-            <p class="p-4 text-sm text-slate-400">Keine Artikel gefunden.</p>
+            <p class="p-4 text-sm text-slate-500">Keine Artikel gefunden.</p>
         @endforelse
     </div>
 
