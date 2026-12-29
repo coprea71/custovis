@@ -19,7 +19,8 @@ Unter **Meine Anfragen** sehen Sie alle Anliegen, die mit Ihrer E-Mail-Adresse b
 
 1. Öffnen Sie die Anfrage.
 2. Schreiben Sie Ihre Nachricht in das Feld **Nachricht an den Support**.
-3. Klicken Sie auf **Senden**. Die Nachricht erscheint sofort im Verlauf.
+3. Bei Bedarf hängen Sie über das Dateifeld bis zu 5 Dateien an (Bilder, PDF, Text, Office, ZIP). Die Größengrenze steht unter dem Feld.
+4. Klicken Sie auf **Senden**. Die Nachricht erscheint mit den Anhängen sofort im Verlauf.
 
 ## Abgeschlossene Anfrage wieder öffnen
 
@@ -30,4 +31,4 @@ Unter **Meine Anfragen** sehen Sie alle Anliegen, die mit Ihrer E-Mail-Adresse b
 ## Gut zu wissen
 
 - Für ein neues, anderes Anliegen stellen Sie besser eine neue Anfrage, statt einer alten zu antworten.
-- Anhänge können Sie im Portal nicht hochladen. Senden Sie Dateien bei Bedarf per E-Mail an den Support.
+- Andere Dateiarten oder größere Dateien senden Sie bei Bedarf per E-Mail an den Support.

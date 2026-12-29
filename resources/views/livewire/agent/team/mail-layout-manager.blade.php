@@ -29,16 +29,16 @@
                 @error('accent_color') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
 
                 <div>
-                    <label class="block">Logo <span class="text-slate-400">(PNG, JPG oder GIF, max. 200 KB, am besten transparentes PNG)</span>
+                    <label class="block">Logo <span class="text-slate-500">(PNG, JPG oder GIF, max. 200 KB, am besten transparentes PNG)</span>
                         <input type="file" wire:model="logo" accept="image/png,image/jpeg,image/gif" class="block w-full mt-1 text-sm">
                     </label>
                     @error('logo') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                     @if ($hasLogo && ! $readOnly)
-                        <button type="button" wire:click="removeLogo" wire:confirm="Logo entfernen?" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-red-50 text-red-700">Logo entfernen</button>
+                        <button type="button" wire:click="removeLogo" data-confirm-label="Logo entfernen" data-confirm-danger wire:confirm="Logo entfernen?" class="mt-2 text-xs px-3 py-1.5 rounded-lg bg-red-50 text-red-700">Logo entfernen</button>
                     @endif
                 </div>
 
-                <label class="block">Kopfzeile <span class="text-slate-400">(wird ohne Logo angezeigt, sonst als Alternativtext)</span>
+                <label class="block">Kopfzeile <span class="text-slate-500">(wird ohne Logo angezeigt, sonst als Alternativtext)</span>
                     <input type="text" wire:model.live.debounce.400ms="header_text" maxlength="255" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2">
                 </label>
                 @error('header_text') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
@@ -48,7 +48,7 @@
                 </label>
                 @error('signature') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
 
-                <label class="block">Fußzeile <span class="text-slate-400">(z. B. Impressum, Anschrift)</span>
+                <label class="block">Fußzeile <span class="text-slate-500">(z. B. Impressum, Anschrift)</span>
                     <textarea wire:model.live.debounce.400ms="footer_text" rows="4" maxlength="2000" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></textarea>
                 </label>
                 @error('footer_text') <p class="text-xs text-red-600">{{ $message }}</p> @enderror

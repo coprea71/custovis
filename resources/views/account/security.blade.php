@@ -92,7 +92,7 @@
                     </form>
                 </div>
             @empty
-                <p class="p-4 text-sm text-slate-400">Keine App verbunden.</p>
+                <p class="p-4 text-sm text-slate-500">Keine App verbunden.</p>
             @endforelse
         </section>
     </main>

@@ -7,10 +7,10 @@
         @forelse ($categories as $category)
             <div wire:key="cat-{{ $category->id }}" class="p-3 flex items-center justify-between" style="padding-left: {{ 1 + $category->depth * 1.5 }}rem">
                 <span class="text-sm text-slatecalm-900">{{ $category->name }}</span>
-                <button wire:click="delete({{ $category->id }})" wire:confirm="Kategorie löschen?" class="text-xs text-slate-400 hover:text-red-600">Löschen</button>
+                <button wire:click="delete({{ $category->id }})" data-confirm-label="Kategorie löschen" data-confirm-danger wire:confirm="Kategorie löschen?" class="text-xs text-slate-500 hover:text-red-600">Löschen</button>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine Kategorie angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine Kategorie angelegt.</p>
         @endforelse
     </div>
 

@@ -17,9 +17,9 @@
             <div wire:key="customer-{{ $customer->id }}" class="p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="font-medium text-slatecalm-900">{{ $customer->name }}</p>
-                    <p class="text-xs text-slate-400">{{ $customer->email }} · {{ $customer->tickets_count }} Ticket(s)</p>
+                    <p class="text-xs text-slate-500">{{ $customer->email }} · {{ $customer->tickets_count }} Ticket(s)</p>
                     @if ($customer->phone || $customer->mobile || $customer->city)
-                        <p class="text-xs text-slate-400">{{ collect([$customer->phone, $customer->mobile, trim($customer->postal_code.' '.$customer->city)])->filter()->implode(' · ') }}</p>
+                        <p class="text-xs text-slate-500">{{ collect([$customer->phone, $customer->mobile, trim($customer->postal_code.' '.$customer->city)])->filter()->implode(' · ') }}</p>
                     @endif
                 </div>
                 <div class="flex flex-wrap gap-2">
@@ -27,14 +27,14 @@
                     @if ($customer->active)
                         <button wire:click="invite({{ $customer->id }})" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-slatecalm-100 text-slate-700">Einladung senden</button>
                     @endif
-                    <button wire:click="toggleActive({{ $customer->id }})" wire:confirm="{{ $customer->active ? 'Portal-Zugang wirklich sperren?' : 'Portal-Zugang wieder freigeben?' }}"
+                    <button wire:click="toggleActive({{ $customer->id }})" data-confirm-label="{{ $customer->active ? 'Sperren' : 'Freigeben' }}" wire:confirm="{{ $customer->active ? 'Portal-Zugang wirklich sperren?' : 'Portal-Zugang wieder freigeben?' }}"
                             class="text-xs px-3 py-1.5 rounded-lg font-medium {{ $customer->active ? 'bg-calm-100 text-calm-800' : 'bg-red-50 text-red-700' }}">
                         {{ $customer->active ? 'Aktiv' : 'Gesperrt' }}
                     </button>
                 </div>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Keine Kunden gefunden.</p>
+            <p class="p-4 text-sm text-slate-500">Keine Kunden gefunden.</p>
         @endforelse
     </div>
 
@@ -100,17 +100,17 @@
                 @error('vat_id') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
             <div class="md:col-span-2">
-                <label for="customer-buyer-reference" class="text-xs font-medium text-slate-600">Käuferreferenz / Leitweg-ID <span class="font-normal text-slate-400">(bei Behörden Pflicht, sonst optional)</span></label>
+                <label for="customer-buyer-reference" class="text-xs font-medium text-slate-600">Käuferreferenz / Leitweg-ID <span class="font-normal text-slate-500">(bei Behörden Pflicht, sonst optional)</span></label>
                 <input id="customer-buyer-reference" type="text" wire:model="buyer_reference" maxlength="100" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm">
                 @error('buyer_reference') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
             <div class="md:col-span-2">
-                <label for="customer-notes" class="text-xs font-medium text-slate-600">Notizen <span class="font-normal text-slate-400">(nur intern, für Kunden nicht sichtbar)</span></label>
+                <label for="customer-notes" class="text-xs font-medium text-slate-600">Notizen <span class="font-normal text-slate-500">(nur intern, für Kunden nicht sichtbar)</span></label>
                 <textarea id="customer-notes" wire:model="notes" rows="4" maxlength="5000" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2 text-sm"></textarea>
                 @error('notes') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
             <fieldset class="md:col-span-2 space-y-1">
-                <legend class="text-xs font-medium text-slate-600 mb-1">Automatische E-Mails <span class="font-normal text-slate-400">(wirken nur, wenn das Team sie unter Automatische E-Mails aktiviert hat)</span></legend>
+                <legend class="text-xs font-medium text-slate-600 mb-1">Automatische E-Mails <span class="font-normal text-slate-500">(wirken nur, wenn das Team sie unter Automatische E-Mails aktiviert hat)</span></legend>
                 <label class="flex items-center gap-2 text-sm text-slate-700">
                     <input type="checkbox" wire:model="notify_acknowledgement" class="rounded border-slatecalm-300"> Eingangsbestätigung
                 </label>

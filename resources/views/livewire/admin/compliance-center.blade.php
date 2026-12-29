@@ -25,7 +25,7 @@
                 <input type="text" wire:model="confirmation" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2">
             </label>
             @error('confirmation') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
-            <button type="button" wire:click="anonymize" wire:confirm="Personenbezogene Daten endgültig anonymisieren?" class="px-4 py-2 bg-red-50 text-red-700 rounded-xl text-sm font-medium">Anonymisieren</button>
+            <button type="button" wire:click="anonymize" data-confirm-label="Endgültig anonymisieren" data-confirm-danger wire:confirm="Personenbezogene Daten endgültig anonymisieren?" class="px-4 py-2 bg-red-50 text-red-700 rounded-xl text-sm font-medium">Anonymisieren</button>
         </div>
     </section>
 
@@ -39,7 +39,7 @@
             <label>Audit-Log-Einträge löschen nach<input type="number" min="0" wire:model="retention.audit_log_days" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
             <label>Geschlossene Tickets anonymisieren nach<input type="number" min="0" wire:model="retention.closed_ticket_days" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2"></label>
         </div>
-        <p class="text-xs text-slate-400">Techniker-Standortdaten werden nach {{ config('custovis.field_service.location_retention_days') }} Tagen gelöscht (Konfiguration <code>CUSTOVIS_LOCATION_RETENTION_DAYS</code>).</p>
+        <p class="text-xs text-slate-500">Techniker-Standortdaten werden nach {{ config('custovis.field_service.location_retention_days') }} Tagen gelöscht (Konfiguration <code>CUSTOVIS_LOCATION_RETENTION_DAYS</code>).</p>
         @error('retention.*') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
         <div class="flex justify-end">
             <button type="button" wire:click="saveRetention" class="px-4 py-2 bg-calm-600 hover:bg-calm-700 text-white rounded-xl text-sm font-medium">Speichern</button>

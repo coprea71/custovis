@@ -10,9 +10,9 @@ Die Techniker-App ist für das Smartphone oder Tablet gedacht und funktioniert a
 
 1. Tippen Sie in der Tagesliste auf den Einsatz.
 2. Tippen Sie auf **Navigation öffnen**, um die Adresse in Ihrer Karten-App zu öffnen.
-3. Setzen Sie den Status mit den Schaltflächen weiter: **Unterwegs** → **Vor Ort** → **Abgeschlossen**.
+3. Setzen Sie den Status mit den Schaltflächen weiter: **Losfahren** → **Vor Ort angekommen** → **Einsatz abschließen**. **Einsatz stornieren** fragt vorher nach.
 4. Haken Sie unter **Checkliste** die erledigten Prüfpunkte ab.
-5. Erfassen Sie unter **Material / Ersatzteile** Bezeichnung und Menge und tippen Sie auf **+**.
+5. Erfassen Sie unter **Material / Ersatzteile** Bezeichnung und Menge und tippen Sie auf **Hinzufügen**. Erfasstes Material steht darüber.
 6. Lassen Sie den Kunden unter **Kundenunterschrift** seinen Namen eintragen und im Feld unterschreiben. Tippen Sie auf **Unterschrift speichern**. Mit **Löschen** leeren Sie das Feld.
 7. Tippen Sie auf **← Tagesliste**, um zum nächsten Einsatz zu wechseln.
 

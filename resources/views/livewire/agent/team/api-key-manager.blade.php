@@ -81,11 +81,11 @@
                                     </select>
                                 </label>
                             @else
-                                <p class="text-xs text-slate-400">Mailbox: {{ $client->mailbox?->email_address ?? 'keine Mails' }}</p>
+                                <p class="text-xs text-slate-500">Mailbox: {{ $client->mailbox?->email_address ?? 'keine Mails' }}</p>
                             @endif
                         @endif
                         @if (in_array('mcp.tools.use', $abilities))
-                            <p class="text-xs text-slate-400">KB-Freigabe: {{ $client->kbCategories->pluck('name')->join(', ') ?: 'keine' }}</p>
+                            <p class="text-xs text-slate-500">KB-Freigabe: {{ $client->kbCategories->pluck('name')->join(', ') ?: 'keine' }}</p>
                         @endif
                     </div>
                     @if (! $readOnly && ! $client->isRevoked())
@@ -93,7 +93,7 @@
                             @if (in_array('mcp.tools.use', $abilities))
                                 <button wire:click="editKbCategories({{ $client->id }})" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-slatecalm-100 text-slate-700">KB-Freigabe</button>
                             @endif
-                            <button wire:click="revokeClient({{ $client->id }})" wire:confirm="API-Key wirklich widerrufen?"
+                            <button wire:click="revokeClient({{ $client->id }})" data-confirm-label="Widerrufen" data-confirm-danger wire:confirm="API-Key wirklich widerrufen?"
                                     class="text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-700 hover:bg-red-100">Widerrufen</button>
                         </div>
                     @endif
@@ -111,7 +111,7 @@
                 @endif
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch kein API-Key angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch kein API-Key angelegt.</p>
         @endforelse
     </div>
 </div>

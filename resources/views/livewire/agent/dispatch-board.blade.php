@@ -19,7 +19,7 @@
             @forelse ($unassigned as $appointment)
                 @include('livewire.agent.partials.dispatch-card', ['appointment' => $appointment])
             @empty
-                <p class="text-xs text-slate-400">Keine offenen Einsätze.</p>
+                <p class="text-xs text-slate-500">Keine offenen Einsätze.</p>
             @endforelse
         </section>
 
@@ -37,7 +37,7 @@
                     @endforeach
                 </div>
             @empty
-                <p class="text-sm text-slate-400">Noch keine aktiven Techniker angelegt (Administration → Techniker).</p>
+                <p class="text-sm text-slate-500">Noch keine aktiven Techniker angelegt (Administration → Techniker).</p>
             @endforelse
         </section>
     </div>
@@ -46,7 +46,7 @@
         <section class="bg-white border border-slatecalm-200 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
                 <h2 class="text-sm font-semibold text-slatecalm-900">Technikervorschläge für Ticket #{{ $suggested->ticket_id }} ({{ $suggested->scheduled_start->format('H:i') }} Uhr)</h2>
-                <button type="button" wire:click="$set('suggestFor', null)" class="text-xs text-slate-400">Schließen</button>
+                <button type="button" wire:click="$set('suggestFor', null)" class="text-xs text-slate-500">Schließen</button>
             </div>
             @if ($suggestions->first()['sla_risk'])
                 <p class="text-xs text-red-600 mb-2">Achtung: Die SLA-Lösungsfrist des Tickets endet vor dem Termin.</p>

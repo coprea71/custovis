@@ -16,7 +16,7 @@ class TicketList extends Component
     {
         // CustomerOwnedScope (registered by ScopeTicketsToCustomer) limits this to own tickets.
         return view('livewire.portal.ticket-list', [
-            'tickets' => Ticket::query()->latest()->paginate(20),
+            'tickets' => Ticket::query()->withLastPublicDirection()->latest()->paginate(20),
         ]);
     }
 }

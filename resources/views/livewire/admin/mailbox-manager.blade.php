@@ -5,10 +5,10 @@
         @forelse ($mailboxes as $mailbox)
             <div class="p-4 flex items-center justify-between">
                 <div>
-                    <p class="font-medium text-slatecalm-900">{{ $mailbox->name }} <span class="text-xs text-slate-400">({{ $mailbox->team->name }})</span></p>
+                    <p class="font-medium text-slatecalm-900">{{ $mailbox->name }} @unless ($mailbox->active)<span class="text-xs rounded bg-slatecalm-100 px-1.5 text-slate-600">Abruf aus</span>@endunless <span class="text-xs text-slate-500">({{ $mailbox->team->name }})</span></p>
                     <p class="text-sm text-slate-500">{{ $mailbox->email_address }} — {{ $mailbox->imap_host }}</p>
                     @if ($mailbox->last_fetched_at)
-                        <p class="text-xs text-slate-400">Zuletzt abgerufen: {{ $mailbox->last_fetched_at->diffForHumans() }}</p>
+                        <p class="text-xs text-slate-500">Zuletzt abgerufen: {{ $mailbox->last_fetched_at->diffForHumans() }}</p>
                     @endif
                     @if ($mailbox->active && $mailbox->last_fetch_error)
                         <p class="text-xs mt-1 px-2 py-1 rounded-lg bg-red-50 text-red-700">
@@ -25,7 +25,7 @@
                         <span wire:loading wire:target="testConnection({{ $mailbox->id }})">Teste …</span>
                     </button>
                     <button wire:click="toggleActive({{ $mailbox->id }})" class="text-xs px-3 py-1.5 rounded-lg font-medium {{ $mailbox->active ? 'bg-calm-100 text-calm-800' : 'bg-slatecalm-100 text-slate-500' }}">
-                        {{ $mailbox->active ? 'Aktiv' : 'Inaktiv' }}
+                        {{ $mailbox->active ? 'Abruf deaktivieren' : 'Abruf aktivieren' }}
                     </button>
                     <button wire:click="edit({{ $mailbox->id }})" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-slatecalm-100 text-slate-700 hover:bg-slatecalm-200">
                         Bearbeiten
@@ -33,7 +33,7 @@
                 </div>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch keine Mailbox angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch keine Mailbox angelegt.</p>
         @endforelse
     </div>
 

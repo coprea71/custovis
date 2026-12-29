@@ -3,7 +3,7 @@
     <p class="text-sm text-slatecalm-900 mb-2">
         {{ \App\Support\Duration::format($billableMinutes) }} h abrechenbar
         @if ($otherMinutes)
-            <span class="text-slate-400">· {{ \App\Support\Duration::format($otherMinutes) }} h intern</span>
+            <span class="text-slate-500">· {{ \App\Support\Duration::format($otherMinutes) }} h intern</span>
         @endif
     </p>
 
@@ -49,10 +49,10 @@
                         @if ($entry->description)
                             <p class="text-slate-500 truncate">{{ $entry->description }}</p>
                         @endif
-                        <p class="text-slate-400">{{ $entry->isLocked() ? 'abgerechnet' : ($entry->billable ? 'abrechenbar' : 'intern') }}</p>
+                        <p class="text-slate-500">{{ $entry->isLocked() ? 'abgerechnet' : ($entry->billable ? 'abrechenbar' : 'intern') }}</p>
                     </div>
                     @if (! $entry->isLocked() && $entry->user_id === auth()->id())
-                        <button type="button" wire:click="delete({{ $entry->id }})" wire:confirm="Zeiteintrag löschen?" class="shrink-0 text-red-700" aria-label="Zeiteintrag löschen">&times;</button>
+                        <button type="button" wire:click="delete({{ $entry->id }})" data-confirm-label="Löschen" data-confirm-danger wire:confirm="Zeiteintrag löschen?" class="shrink-0 text-red-700" aria-label="Zeiteintrag löschen">&times;</button>
                     @endif
                 </li>
             @endforeach

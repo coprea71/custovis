@@ -172,6 +172,33 @@ class FieldServiceTest extends TestCase
         $this->actingAs($technician->user)->get('/agent/dispatch')->assertForbidden();
     }
 
+    public function test_today_names_actions_and_lists_recorded_material_and_signature(): void
+    {
+        $technician = $this->technician('Tina');
+        $appointment = $this->scheduledAppointment($technician);
+        $appointment->partsUsed()->create(['description' => 'Dichtung', 'quantity' => 2, 'unit' => 'Stk']);
+        $appointment->signatures()->create(['context' => 'checklist', 'signer_name' => 'Max Kunde', 'disk' => 'local', 'path' => 's.png', 'signed_at' => now()]);
+
+        $next = collect($this->actingAs($technician->user)->getJson('/field/today')->assertOk()
+            ->assertJsonPath('appointments.0.parts.0.description', 'Dichtung')
+            ->assertJsonPath('appointments.0.signed_by', 'Max Kunde')
+            ->json('appointments.0.next_states'))->pluck('action', 'key');
+
+        $this->assertSame('Losfahren', $next['en_route']);
+        $this->assertSame('Einsatz stornieren', $next['cancelled']);
+    }
+
+    public function test_today_reports_which_operations_were_already_processed(): void
+    {
+        $technician = $this->technician('Tina');
+        $appointment = $this->scheduledAppointment($technician);
+        $operation = $this->op('part', $appointment, ['description' => 'Ventil', 'quantity' => 1]);
+        $this->syncAs($technician, [$operation])->assertStatus(202);
+
+        $this->actingAs($technician->user)->getJson('/field/today')
+            ->assertJsonPath('processed_operations', [$operation['id']]);
+    }
+
     public function test_field_app_explains_a_missing_or_inactive_technician_profile(): void
     {
         $admin = User::factory()->create();

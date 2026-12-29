@@ -199,18 +199,20 @@ class TicketWorkspaceTest extends TestCase
         ]);
     }
 
-    public function test_status_filter_defaults_to_open(): void
+    public function test_status_filter_defaults_to_unresolved(): void
     {
         $user = User::factory()->create();
         $open = $this->makeTicket();
         $this->team->users()->attach($user);
         $closed = Ticket::query()->create(['team_id' => $this->team->id, 'source' => 'api', 'subject' => 'Erledigt', 'status' => 'closed']);
+        $waiting = Ticket::query()->create(['team_id' => $this->team->id, 'source' => 'api', 'subject' => 'Wartet', 'status' => 'pending']);
 
         $ids = Livewire::actingAs($user)->test(TicketWorkspace::class)
-            ->assertSet('statusFilter', 'open')
+            ->assertSet('statusFilter', 'unresolved')
             ->viewData('tickets')->pluck('id')->all();
 
         $this->assertContains($open->id, $ids);
+        $this->assertContains($waiting->id, $ids);
         $this->assertNotContains($closed->id, $ids);
     }
 
@@ -255,7 +257,7 @@ class TicketWorkspaceTest extends TestCase
             ->assertSet('unreadOnly', true);
 
         Livewire::actingAs($other)->test(TicketWorkspace::class)
-            ->assertSet('statusFilter', 'open')
+            ->assertSet('statusFilter', 'unresolved')
             ->assertSet('sortField', 'priority')
             ->assertSet('unreadOnly', false);
     }
@@ -266,7 +268,7 @@ class TicketWorkspaceTest extends TestCase
         $user->forceFill(['ticket_filters' => ['status' => 'gibt-es-nicht', 'sort_field' => 'subject']])->save();
 
         Livewire::actingAs($user)->test(TicketWorkspace::class)
-            ->assertSet('statusFilter', 'open')
+            ->assertSet('statusFilter', 'unresolved')
             ->assertSet('sortField', 'priority');
     }
 

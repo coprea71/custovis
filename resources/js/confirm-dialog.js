@@ -8,12 +8,17 @@ document.addEventListener('alpine:init', () => {
         open: false,
         message: '',
         onConfirm: null,
+        label: 'Bestätigen',
+        danger: false,
 
         show(detail) {
+            this.label = detail.label || 'Bestätigen';
+            this.danger = detail.danger;
             this.message = detail.message;
             this.onConfirm = detail.onConfirm;
             this.open = true;
-            this.$nextTick(() => this.$refs.confirm.focus());
+            // A destructive action must not run on a stray Enter.
+            this.$nextTick(() => (this.danger ? this.$refs.cancel : this.$refs.confirm).focus());
         },
 
         confirm() {
@@ -38,7 +43,7 @@ document.addEventListener('livewire:init', () => {
         // and call the action ourselves once the user has confirmed.
         el.__livewire_confirm = (action, instead) => {
             instead();
-            window.dispatchEvent(new CustomEvent('custovis-confirm', { detail: { message, onConfirm: action } }));
+            window.dispatchEvent(new CustomEvent('custovis-confirm', { detail: { message, onConfirm: action, label: el.dataset.confirmLabel, danger: 'confirmDanger' in el.dataset } }));
         };
     });
 });

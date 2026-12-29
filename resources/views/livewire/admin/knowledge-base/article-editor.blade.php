@@ -55,7 +55,7 @@
                         @if ($version->id !== $article->current_version_id)
                             <span class="flex gap-2">
                                 <button wire:click="compare({{ $version->id }})" class="text-xs px-2.5 py-1 rounded-lg bg-slatecalm-100 text-slate-700">Diff zu aktuell</button>
-                                <button wire:click="rollback({{ $version->id }})" wire:confirm="Diese Version als neue aktuelle Version wiederherstellen?" class="text-xs px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-700">Wiederherstellen</button>
+                                <button wire:click="rollback({{ $version->id }})" data-confirm-label="Wiederherstellen" wire:confirm="Diese Version als neue aktuelle Version wiederherstellen?" class="text-xs px-2.5 py-1 rounded-lg bg-ocean-50 text-ocean-700">Wiederherstellen</button>
                             </span>
                         @endif
                     </li>

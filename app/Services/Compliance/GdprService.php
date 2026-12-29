@@ -7,12 +7,14 @@ use App\Models\AuditLog;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\Ticket;
+use App\Models\TicketAttachment;
 use App\Models\TicketMessage;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Art. 15 (export) and Art. 17 (erasure by anonymisation) for a data
@@ -96,20 +98,41 @@ class GdprService
         return $ticketIds->count();
     }
 
+    /** The disk only returns false; dropping the record then would leave an untraceable file. */
+    private function deleteAttachment(TicketAttachment $attachment): void
+    {
+        if (! Storage::disk($attachment->disk)->delete($attachment->path)) {
+            throw new RuntimeException("Anhang {$attachment->id} konnte nicht gelöscht werden.");
+        }
+
+        $attachment->delete();
+    }
+
     public function anonymizeTicket(Ticket $ticket): void
     {
         $ticket->forceFill(['requester_name' => self::PLACEHOLDER, 'requester_email' => null, 'requester_phone' => null, 'customer_id' => null])->saveQuietly();
 
         // Automatic mails are filled in with the customer's name and subject, so they go too.
         $ticket->messages()->where(fn ($q) => $q->where('direction', 'incoming')->orWhere('automatic', true))->with('attachments')->get()->each(function (TicketMessage $message) {
-            $message->attachments->each(function ($attachment) {
-                Storage::disk($attachment->disk)->delete($attachment->path);
-                $attachment->delete();
-            });
+            $message->attachments->each($this->deleteAttachment(...));
             $message->forceFill(['body_text' => self::PLACEHOLDER, 'body_html' => null, 'external_author_name' => null, 'external_author_email' => null])->save();
         });
 
+        $this->deleteSupportUploads($ticket);
+
         AppointmentDelivery::query()->whereHas('appointment', fn ($q) => $q->where('ticket_id', $ticket->id))
             ->update(['recipient_name' => self::PLACEHOLDER, 'recipient_email' => null, 'recipient_phone' => null]);
+    }
+
+    /** Files the support attached often concern the customer; delivery notes are proof and stay. */
+    private function deleteSupportUploads(Ticket $ticket): void
+    {
+        $deliveryNotes = AppointmentDelivery::query()->whereNotNull('pdf_attachment_id')->select('pdf_attachment_id');
+
+        TicketAttachment::query()
+            ->whereIn('ticket_message_id', $ticket->messages()->whereNotNull('author_user_id')->select('id'))
+            ->whereNotIn('id', $deliveryNotes)
+            ->get()
+            ->each($this->deleteAttachment(...));
     }
 }

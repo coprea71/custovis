@@ -60,7 +60,7 @@
                         {{ $invoice->number ?? 'Entwurf #'.$invoice->id }}
                         @if ($invoice->isCancellation()) <span class="text-xs text-slate-500">(Storno)</span> @endif
                     </p>
-                    <p class="text-xs text-slate-400">{{ $invoice->buyer['name'] ?? ($invoice->customer?->company ?: $invoice->customer?->name) ?? '—' }} · {{ $invoice->issue_date?->format('d.m.Y') ?? 'nicht ausgestellt' }}</p>
+                    <p class="text-xs text-slate-500">{{ $invoice->buyer['name'] ?? ($invoice->customer?->company ?: $invoice->customer?->name) ?? '—' }} · {{ $invoice->issue_date?->format('d.m.Y') ?? 'nicht ausgestellt' }}</p>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
                     <span class="font-medium text-slatecalm-900">{{ $money($invoice->gross_cents) }}</span>
@@ -68,7 +68,7 @@
                 </div>
             </a>
         @empty
-            <p class="p-4 text-sm text-slate-400">Keine Rechnungen gefunden.</p>
+            <p class="p-4 text-sm text-slate-500">Keine Rechnungen gefunden.</p>
         @endforelse
     </div>
 

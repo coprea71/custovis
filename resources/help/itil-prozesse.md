@@ -29,9 +29,9 @@ Die Abläufe im Überblick:
 5. Die Entscheidungen erscheinen in der Seitenleiste. Genehmigen alle, ist der Change **Freigegeben**. Lehnt eine Person ab, ist er **Abgelehnt**.
 6. Nach der Freigabe schalten Sie den Change auf **In Umsetzung** und zum Schluss auf **Geschlossen**.
 
-## Configuration Items (CIs) zuordnen
+## Betroffene Systeme (Configuration Items) zuordnen
 
-1. Wählen Sie im Abschnitt **Configuration Items** unter **CI zuordnen...** das betroffene System aus der CMDB.
+1. Wählen Sie im Abschnitt **Betroffene Systeme** unter **System zuordnen...** das System aus der CMDB.
 2. Klicken Sie auf **+**.
 3. Mit **×** entfernen Sie eine Zuordnung wieder.
 

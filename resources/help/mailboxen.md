@@ -18,7 +18,7 @@ Jede Mailbox ist ein E-Mail-Postfach, das Custovis per IMAP abruft. Neue E-Mails
 ## Mailbox ändern oder pausieren
 
 1. Klicken Sie bei der Mailbox auf **Bearbeiten**. Lassen Sie die Passwortfelder leer, um die gespeicherten Passwörter zu behalten.
-2. Mit **Aktiv** / **Inaktiv** schalten Sie den Abruf ein oder aus, ohne die Mailbox zu löschen.
+2. Mit **Abruf deaktivieren** / **Abruf aktivieren** schalten Sie den Abruf ein oder aus, ohne die Mailbox zu löschen.
 
 ## Gut zu wissen
 

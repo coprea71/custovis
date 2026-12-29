@@ -11,11 +11,12 @@
                 type="text"
                 wire:model.live.debounce.400ms="search"
                 placeholder="Tickets oder E-Mail suchen..."
-                class="w-full pl-3 pr-4 py-1.5 bg-white border border-slatecalm-200 text-slate-700 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-calm-400 transition placeholder-slate-400"
+                aria-label="Tickets oder E-Mail suchen"
+                class="w-full pl-3 pr-4 py-1.5 bg-white border border-slatecalm-200 text-slate-700 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-calm-400 transition placeholder-slate-500"
             >
 
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                @foreach (['all' => 'Alle', 'mine' => 'Mir zugewiesen'] as $value => $label)
+                @foreach (['all' => 'Alle Bearbeiter', 'mine' => 'Mir zugewiesen'] as $value => $label)
                     <button
                         type="button"
                         wire:click="setAssigneeFilter('{{ $value }}')"
@@ -64,7 +65,7 @@
 
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
                 <span class="text-slate-500">Sortieren:</span>
-                @foreach (['priority' => 'Prio', 'created_at' => 'Datum', 'id' => 'ID'] as $value => $label)
+                @foreach (['priority' => 'Priorität', 'created_at' => 'Datum', 'id' => 'ID'] as $value => $label)
                     <button
                         type="button"
                         wire:click="sortTickets('{{ $value }}')"
@@ -87,7 +88,7 @@
                                     <option value="{{ $id }}">#{{ $id }}</option>
                                 @endforeach
                             </select>
-                            <button type="button" wire:click="mergeTickets" wire:confirm="{{ count($mergeSelection) }} Tickets wirklich zusammenführen? Das lässt sich nicht rückgängig machen."
+                            <button type="button" wire:click="mergeTickets" data-confirm-label="Zusammenführen" data-confirm-danger wire:confirm="{{ count($mergeSelection) }} Tickets wirklich zusammenführen? Das lässt sich nicht rückgängig machen.{{ $this->mixesRequesters() ? ' Achtung: Die Tickets stammen von verschiedenen Personen. Der Kunde des Zieltickets sieht danach auch die Nachrichten und Anhänge der anderen.' : '' }}"
                                 class="px-3 py-1 rounded-lg bg-calm-600 hover:bg-calm-700 text-white font-medium">{{ count($mergeSelection) }} Tickets zusammenführen</button>
                         </div>
                     @endif
@@ -104,8 +105,11 @@
             @forelse ($tickets as $item)
                 <div
                     wire:click="selectTicket({{ $item->id }})"
+                    wire:keydown.enter.self="selectTicket({{ $item->id }})"
+                    wire:keydown.space.prevent.self="selectTicket({{ $item->id }})"
+                    tabindex="0" role="button" aria-label="Ticket #{{ $item->id }} öffnen: {{ $item->subject }}"
                     title="Priorität: {{ \App\Models\Ticket::PRIORITY_LABELS[$item->priority] ?? $item->priority }}"
-                    class="p-4 cursor-pointer hover:bg-calm-50/60 transition border-l-4 {{ \App\Models\Ticket::PRIORITY_STRIPES[$item->priority] ?? 'border-l-slate-300' }} {{ $ticketId === $item->id ? 'bg-calm-50/90' : '' }}"
+                    class="p-4 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-calm-600 hover:bg-calm-50/60 transition border-l-4 {{ \App\Models\Ticket::PRIORITY_STRIPES[$item->priority] ?? 'border-l-slate-300' }} {{ $ticketId === $item->id ? 'bg-calm-50/90' : '' }}"
                 >
                     <div class="flex items-center justify-between mb-1">
                         @if ($mergeMode)
@@ -121,7 +125,7 @@
                             <span class="text-xs font-mono font-semibold text-calm-700 bg-calm-100 px-2 py-0.5 rounded">#{{ $item->id }}</span>
                         </span>
                         <span class="sr-only">Priorität: {{ \App\Models\Ticket::PRIORITY_LABELS[$item->priority] ?? $item->priority }}</span>
-                        <span class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                        <span class="flex items-center gap-1.5 text-[11px] text-slate-500">
                             {{ $item->created_at->diffForHumans() }}
                             @if ($item->priority === 'emergency')
                                 <svg class="w-4 h-4 text-red-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" data-emergency-alert>
@@ -134,7 +138,7 @@
                     <p class="text-xs text-slate-500 truncate">{{ $item->requester_name ?: $item->requester_email }}</p>
                 </div>
             @empty
-                <p class="p-4 text-sm text-slate-400">Keine Tickets gefunden.</p>
+                <p class="p-4 text-sm text-slate-500">Keine Tickets gefunden.</p>
             @endforelse
         </div>
 
@@ -154,19 +158,19 @@
             >
               <div x-data="{ details: false }" class="flex h-full overflow-hidden">
                 <div class="flex flex-col h-full flex-1 min-w-0">
-                    <div class="bg-white border-b border-slatecalm-200 px-4 md:px-6 py-3 md:py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0">
+                    <div class="bg-white border-b border-slatecalm-200 px-4 md:px-6 py-2 md:py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 shrink-0">
                         <div class="w-full flex items-center justify-between gap-2 md:hidden">
                             <button type="button" wire:click="$set('ticketId', null)" class="px-3 py-2 -ml-3 text-sm text-calm-700 font-medium">&larr; Tickets</button>
                             <button type="button" @click="details = true" class="lg:hidden px-3 py-2 rounded-lg bg-slatecalm-100 text-slate-700 text-sm font-medium">Details</button>
                         </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
+                        <div class="w-full md:w-auto md:flex-1 min-w-0">
+                            <div class="flex items-center justify-between md:justify-start gap-2">
                                 <span class="text-xs font-mono font-bold text-calm-700 bg-calm-100 px-2.5 py-1 rounded-md">#{{ $ticket->id }}</span>
                                 <span class="text-xs font-medium text-slate-600">
                                     {{ \App\Models\Ticket::PRIORITY_LABELS[$ticket->priority] ?? $ticket->priority }} | {{ \App\Models\Ticket::STATUS_LABELS[$ticket->status] ?? $ticket->status }}
                                 </span>
                             </div>
-                            <h2 class="text-lg font-semibold text-slatecalm-900 mt-1">{{ $ticket->subject }}</h2>
+                            <h2 class="text-base md:text-lg font-semibold text-slatecalm-900 mt-1">{{ $ticket->subject }}</h2>
                             @if ($ticket->merged_into_id)
                                 <p class="mt-1 text-xs text-slate-600">Zusammengeführt in <button type="button" wire:click="selectTicket({{ $ticket->merged_into_id }})" class="font-medium text-calm-700 hover:underline">#{{ $ticket->merged_into_id }}</button></p>
                             @endif
@@ -213,7 +217,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+                    <div class="flex-1 overflow-y-auto p-3 md:p-6 space-y-3 md:space-y-4">
                         <div class="flex justify-end">
                             <button type="button" wire:click="toggleMessageOrder" class="px-3 py-1.5 rounded-lg bg-slatecalm-100 text-slate-700 text-xs font-medium hover:bg-slatecalm-200">
                                 ⇅ {{ $newestMessagesFirst ? 'Neueste oben' : 'Neueste unten' }}
@@ -249,7 +253,7 @@
                                 @if ($message->attachments->isNotEmpty())
                                     <div class="mt-3 flex flex-wrap gap-2">
                                         @foreach ($message->attachments as $attachment)
-                                            <span class="text-[11px] px-2 py-1 rounded-md bg-slatecalm-100 text-slate-600">{{ $attachment->original_name }}</span>
+                                            <a href="{{ route('agent.attachments.show', $attachment) }}" class="text-xs px-2 py-1 rounded-md bg-slatecalm-100 text-calm-700 underline">{{ $attachment->original_name }}</a>
                                         @endforeach
                                     </div>
                                 @endif
@@ -257,7 +261,7 @@
                         @endforeach
                     </div>
 
-                    <div class="border-t border-slatecalm-200 bg-white p-4 shrink-0">
+                    <div class="border-t border-slatecalm-200 bg-white p-3 md:p-4 shrink-0">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
                             <div class="flex items-center gap-2">
                                 @if ($ticket->blocksMailReplies())
@@ -304,22 +308,31 @@
                                 >Vorlage senden</button>
                             </div>
                         @else
+                            <div x-data="{ uploading: false }" x-on:livewire-upload-start="uploading = true" x-on:livewire-upload-finish="uploading = false" x-on:livewire-upload-error="uploading = false" x-on:livewire-upload-cancel="uploading = false">
                             <textarea
                                 wire:model="replyBody"
                                 data-reply-body
-                                rows="3"
-                                placeholder="Antwort verfassen..."
-                                class="w-full border border-slatecalm-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-calm-400"
+                                rows="2"
+                                placeholder="{{ $replyVisibility === 'internal_note' ? 'Interne Notiz verfassen...' : 'Antwort verfassen...' }}"
+                                aria-label="{{ $replyVisibility === 'internal_note' ? 'Interne Notiz' : 'Antwort an den Kunden' }}"
+                                class="w-full md:min-h-20 {{ $replyVisibility === 'internal_note' ? 'bg-ocean-50' : 'bg-white' }} border border-slatecalm-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-calm-400"
                             ></textarea>
                             @error('replyBody') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-                            <p class="text-xs text-slate-400 mt-1">Platzhalter: @foreach (\App\Models\TeamMailLayout::PLACEHOLDERS as $placeholder => $description)<code class="bg-slatecalm-100 rounded px-1" title="{{ $description }}">{{ $placeholder }}</code> @endforeach</p>
-
-                            <div class="flex justify-end mt-2">
+                            <div class="mt-2">
+                                <x-reply-files :ticket-id="$ticket->id" :files="$replyFiles[$ticket->id] ?? []" :round="$replyFilesRound" :component="\App\Livewire\Agent\TicketWorkspace::class" />
+                            </div>
+                            <div class="flex items-start justify-between gap-2 mt-2">
+                                <details class="text-xs text-slate-500">
+                                    <summary class="cursor-pointer py-1">Platzhalter anzeigen</summary>
+                                    <p>@foreach (\App\Models\TeamMailLayout::PLACEHOLDERS as $placeholder => $description)<code class="bg-slatecalm-100 rounded px-1" title="{{ $description }}">{{ $placeholder }}</code> @endforeach</p>
+                                </details>
                                 <button
                                     type="button"
                                     wire:click="sendReply"
-                                    class="py-2 px-5 bg-calm-600 hover:bg-calm-700 text-white font-medium rounded-xl shadow-sm text-sm"
-                                >Senden</button>
+                                    :disabled="uploading"
+                                    class="disabled:opacity-50 shrink-0 py-2 px-5 bg-calm-600 hover:bg-calm-700 text-white font-medium rounded-xl shadow-sm text-sm"
+                                >{{ $replyVisibility === 'internal_note' ? 'Notiz speichern' : 'An Kunden senden' }}</button>
+                            </div>
                             </div>
                         @endif
                     </div>
@@ -382,7 +395,7 @@
                                 <button type="button" wire:click="removeTag('{{ $tag }}')" class="text-calm-500 hover:text-calm-800">&times;</button>
                             </span>
                         @empty
-                            <span class="text-xs text-slate-400">Keine Tags</span>
+                            <span class="text-xs text-slate-500">Keine Tags</span>
                         @endforelse
                     </div>
                     <div class="flex gap-1.5">
@@ -433,7 +446,7 @@
               </div>
             </div>
         @else
-            <div class="flex-1 flex items-center justify-center text-slate-400 text-sm">
+            <div class="flex-1 flex items-center justify-center text-slate-500 text-sm">
                 Ticket auswählen, um die Konversation anzuzeigen.
             </div>
         @endif

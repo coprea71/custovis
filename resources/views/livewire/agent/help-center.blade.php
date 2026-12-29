@@ -8,21 +8,21 @@
         <nav class="flex-1 overflow-y-auto" aria-label="Hilfethemen">
             @foreach (\App\Support\HelpTopics::GROUPS as $groupKey => $groupLabel)
                 @continue(! $groups->has($groupKey))
-                <p class="px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{{ $groupLabel }}</p>
+                <p class="px-4 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ $groupLabel }}</p>
                 <ul class="divide-y divide-slatecalm-100">
                     @foreach ($groups->get($groupKey) as $slug => $item)
                         <li wire:key="help-{{ $slug }}">
                             <a href="{{ route('agent.help.show', $slug) }}" @if ($topic === $slug) aria-current="page" @endif
                                class="block px-4 py-3 hover:bg-slatecalm-50 {{ $topic === $slug ? 'bg-calm-50' : '' }}">
                                 <p class="text-sm font-medium text-slatecalm-900">{{ $item['title'] }}</p>
-                                <p class="text-xs text-slate-400">{{ $item['summary'] }}</p>
+                                <p class="text-xs text-slate-500">{{ $item['summary'] }}</p>
                             </a>
                         </li>
                     @endforeach
                 </ul>
             @endforeach
             @if ($groups->isEmpty())
-                <p class="p-4 text-sm text-slate-400">Kein passendes Hilfethema gefunden.</p>
+                <p class="p-4 text-sm text-slate-500">Kein passendes Hilfethema gefunden.</p>
             @endif
         </nav>
     </section>
@@ -30,7 +30,7 @@
     <article class="flex-1 overflow-y-auto p-4 md:p-8 {{ $current ? 'block' : 'hidden md:block' }}">
         @if ($current)
             <a href="{{ route('agent.help.index') }}" class="md:hidden inline-block mb-4 text-sm text-slate-500 hover:text-calm-700">&larr; Alle Hilfethemen</a>
-            <p class="text-xs text-slate-400 mb-1">{{ \App\Support\HelpTopics::GROUPS[$current['group']] }}</p>
+            <p class="text-xs text-slate-500 mb-1">{{ \App\Support\HelpTopics::GROUPS[$current['group']] }}</p>
             <h2 class="text-2xl font-semibold text-slatecalm-900 mb-6">{{ $current['title'] }}</h2>
             <div class="prose-kb max-w-3xl text-sm text-slate-700 space-y-3">{!! $body !!}</div>
         @else

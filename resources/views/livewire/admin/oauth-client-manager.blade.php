@@ -42,16 +42,16 @@
                             {{ $client->revoked ? 'Widerrufen' : 'Aktiv' }} ·
                             Redirect: {{ collect($client->redirect_uris)->join(', ') }}
                         </p>
-                        <p class="text-xs text-slate-400 font-mono">{{ $client->id }}</p>
+                        <p class="text-xs text-slate-500 font-mono">{{ $client->id }}</p>
                     </div>
                     @if (! $client->revoked)
-                        <button wire:click="revokeClient('{{ $client->id }}')" wire:confirm="Client „{{ $client->name }}“ wirklich widerrufen? Alle damit verbundenen Anmeldungen enden sofort."
+                        <button wire:click="revokeClient('{{ $client->id }}')" data-confirm-label="Widerrufen" data-confirm-danger wire:confirm="Client „{{ $client->name }}“ wirklich widerrufen? Alle damit verbundenen Anmeldungen enden sofort."
                                 class="text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-700 hover:bg-red-100 shrink-0">Widerrufen</button>
                     @endif
                 </div>
             </div>
         @empty
-            <p class="p-4 text-sm text-slate-400">Noch kein Client angelegt.</p>
+            <p class="p-4 text-sm text-slate-500">Noch kein Client angelegt.</p>
         @endforelse
     </div>
 </div>

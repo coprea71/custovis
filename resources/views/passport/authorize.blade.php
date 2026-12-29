@@ -15,7 +15,7 @@
                 </ul>
             @endif
 
-            <p class="text-xs text-slate-400">Tickets und Kontaktdaten von Kunden sind hiervon nie betroffen. Sie können die Erlaubnis jederzeit unter Kontosicherheit → Verbundene Apps widerrufen.</p>
+            <p class="text-xs text-slate-500">Tickets und Kontaktdaten von Kunden sind hiervon nie betroffen. Sie können die Erlaubnis jederzeit unter Kontosicherheit → Verbundene Apps widerrufen.</p>
 
             <div class="flex gap-2">
                 <form method="POST" action="{{ route('passport.authorizations.approve') }}">

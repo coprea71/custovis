@@ -13,6 +13,7 @@ use App\Services\ModuleAccess;
 use App\Support\Realtime;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -63,6 +64,19 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by('mcp|'.($request->user()?->id ?? $request->ip()));
         });
         RateLimiter::for('mcp-health', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
+
+        // Before any reply is sent, the upload endpoint would accept 60 requests of 12 MB per minute.
+        config([
+            'livewire.temporary_file_upload.rules' => ['required', 'file', 'max:10240'],
+            'livewire.temporary_file_upload.middleware' => 'throttle:uploads',
+        ]);
+
+        // By account: the upload route knows no portal customer and would count per IP address.
+        RateLimiter::for('uploads', function (Request $request) {
+            $customer = Auth::guard('customer')->user();
+
+            return Limit::perMinute(20)->by($customer ? 'customer:'.$customer->id : 'user:'.($request->user()?->id ?? $request->ip()));
+        });
 
         Ticket::observe(TicketObserver::class);
 

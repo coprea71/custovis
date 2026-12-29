@@ -11,12 +11,12 @@
                     <div class="min-w-0">
                         <p class="font-medium text-slatecalm-900 break-words">#{{ $ticket->id }} · {{ $ticket->subject }}</p>
                         <p class="text-xs text-slate-500 break-all">{{ $ticket->requester_name ? $ticket->requester_name.' · ' : '' }}{{ $ticket->requester_email }} · Team {{ $ticket->team?->name }}</p>
-                        <p class="text-xs text-slate-400">Spam seit {{ $ticket->spam_at->format('d.m.Y H:i') }} · wird gelöscht am {{ $ticket->spam_at->copy()->addDays($retentionDays)->format('d.m.Y') }}</p>
+                        <p class="text-xs text-slate-500">Spam seit {{ $ticket->spam_at->format('d.m.Y H:i') }} · wird gelöscht am {{ $ticket->spam_at->copy()->addDays($retentionDays)->format('d.m.Y') }}</p>
                     </div>
                     <div class="flex gap-2 text-xs">
                         <button type="button" wire:click="togglePreview({{ $ticket->id }})" class="px-3 py-1.5 rounded-lg bg-slatecalm-100 text-slate-700">{{ $previewId === $ticket->id ? 'Vorschau schließen' : 'Vorschau' }}</button>
                         <button type="button" wire:click="release({{ $ticket->id }})" class="px-3 py-1.5 rounded-lg bg-calm-100 text-calm-800 font-medium">Freigeben</button>
-                        <button type="button" wire:click="delete({{ $ticket->id }})" wire:confirm="Ticket #{{ $ticket->id }} endgültig löschen?" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 font-medium">Löschen</button>
+                        <button type="button" wire:click="delete({{ $ticket->id }})" data-confirm-label="Endgültig löschen" data-confirm-danger wire:confirm="Ticket #{{ $ticket->id }} endgültig löschen?" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 font-medium">Löschen</button>
                     </div>
                 </div>
 
@@ -48,7 +48,7 @@
                     <p class="font-medium text-slatecalm-900 break-all">{{ $rule->type === \App\Models\SpamRule::TYPE_DOMAIN ? '@'.$rule->value : $rule->value }}</p>
                     <p class="text-xs text-slate-500">{{ $rule->type === \App\Models\SpamRule::TYPE_DOMAIN ? 'Domain' : 'Adresse' }} · Team {{ $rule->team?->name }} · {{ $rule->creator?->name ?? 'unbekannt' }}, {{ $rule->created_at->format('d.m.Y') }}</p>
                 </div>
-                <button type="button" wire:click="deleteRule({{ $rule->id }})" wire:confirm="Sperre aufheben?" class="px-3 py-1.5 rounded-lg bg-slatecalm-100 text-slate-700 text-xs">Sperre aufheben</button>
+                <button type="button" wire:click="deleteRule({{ $rule->id }})" data-confirm-label="Sperre aufheben" wire:confirm="Sperre aufheben?" class="px-3 py-1.5 rounded-lg bg-slatecalm-100 text-slate-700 text-xs">Sperre aufheben</button>
             </div>
         @empty
             <p class="p-4 text-sm text-slate-500">Keine gesperrten Absender.</p>

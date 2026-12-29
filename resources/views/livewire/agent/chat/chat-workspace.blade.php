@@ -59,7 +59,7 @@
             <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-3">
                 @forelse ($messages as $message)
                     <div wire:key="msg-{{ $message->id }}">
-                        <p class="text-xs text-slate-400">
+                        <p class="text-xs text-slate-500">
                             <span class="font-medium text-slatecalm-900">{{ $message->author?->name ?? 'Gelöschter Nutzer' }}</span>
                             · {{ $message->created_at->format('d.m. H:i') }}
                         </p>
@@ -71,7 +71,7 @@
                         @endif
                     </div>
                 @empty
-                    <p class="text-sm text-slate-400">Noch keine Nachrichten.</p>
+                    <p class="text-sm text-slate-500">Noch keine Nachrichten.</p>
                 @endforelse
             </div>
 
@@ -86,10 +86,10 @@
                     </div>
                 </form>
             @else
-                <p class="p-4 border-t border-slatecalm-200 bg-white text-xs text-slate-400">In diesem Kanal hast du nur Leserechte.</p>
+                <p class="p-4 border-t border-slatecalm-200 bg-white text-xs text-slate-500">In diesem Kanal hast du nur Leserechte.</p>
             @endif
         @else
-            <div class="flex-1 flex items-center justify-center text-slate-400 text-sm">Kanal oder Direktnachricht auswählen.</div>
+            <div class="flex-1 flex items-center justify-center text-slate-500 text-sm">Kanal oder Direktnachricht auswählen.</div>
         @endif
     </section>
 </div>

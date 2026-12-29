@@ -3,12 +3,14 @@
 namespace App\Livewire\Portal;
 
 use App\Http\Requests\Portal\ReplyToTicketRequest;
+use App\Livewire\Concerns\AttachesReplyFiles;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -16,6 +18,11 @@ use Livewire\Component;
 #[Layout('layouts.portal')]
 class TicketDetail extends Component
 {
+    use AttachesReplyFiles;
+
+    /** Limits how much a single account can upload. */
+    public const MAX_REPLIES_PER_HOUR = 30;
+
     #[Locked]
     public int $ticketId;
 
@@ -36,19 +43,31 @@ class TicketDetail extends Component
 
         $data = $this->validate((new ReplyToTicketRequest)->rules());
 
-        $ticket->messages()->create([
+        $this->validateReplyFiles($ticket);
+        $limiterKey = 'portal-reply:'.$customer->id;
+
+        if (RateLimiter::tooManyAttempts($limiterKey, self::MAX_REPLIES_PER_HOUR)) {
+            $this->addError('reply', 'Sie haben gerade viele Nachrichten gesendet. Bitte versuchen Sie es später erneut.');
+
+            return;
+        }
+
+        RateLimiter::hit($limiterKey, 3600);
+
+        $this->createWithReplyFiles($ticket, fn () => $ticket->messages()->create([
             'visibility' => TicketMessage::VISIBILITY_PUBLIC,
             'direction' => 'incoming',
             'author_customer_id' => $customer->id,
             'body_text' => $data['reply'],
             'body_html' => nl2br(e($data['reply'])),
-        ]);
+        ]));
 
         if ($ticket->status === 'closed') {
             $ticket->reopen($customer->name.' (Kunde)');
         }
 
         $this->reset('reply');
+        $this->clearReplyFiles();
     }
 
     public function render()
@@ -71,11 +90,13 @@ class TicketDetail extends Component
     {
         $messages = $ticket->messages()
             ->where('visibility', TicketMessage::VISIBILITY_PUBLIC)
+            ->with('attachments')
             ->get()
             ->map(fn (TicketMessage $message) => [
                 'at' => $message->created_at,
                 'label' => $message->direction === 'incoming' ? 'Ihre Nachricht' : 'Antwort des Supports',
                 'body' => $message->body_text,
+                'attachments' => $message->attachments,
             ]);
 
         return collect([['at' => $ticket->created_at, 'label' => 'Anfrage eingegangen', 'body' => null]])
@@ -87,6 +108,6 @@ class TicketDetail extends Component
 
     private function ticket(): Ticket
     {
-        return Ticket::query()->findOrFail($this->ticketId);
+        return Ticket::query()->withLastPublicDirection()->findOrFail($this->ticketId);
     }
 }
