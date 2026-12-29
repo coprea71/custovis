@@ -10,6 +10,11 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [0.19.0] - 2026-12-29
 
+### Sicherheit
+
+- **Bitte zeitnah aktualisieren:** Livewire behebt eine kritische Lücke, über die sich bei Listen mit Seitenblättern fremder Code ausführen lässt. Sie betrifft auch Version 0.18.0.
+- Außerdem aktualisiert: `egulias/email-validator`, `league/commonmark`, `masterminds/html5` und `nette/utils`.
+
 ### Hinzugefügt
 
 - **Dateianhänge an Antworten:** Agenten und Portalkunden hängen bis zu 5 Dateien an (zusammen höchstens 15 MB). Bei E-Mail-Tickets gehen sie mit der Mail raus. Anhänge lassen sich in der Ticketansicht und im Portal herunterladen.
