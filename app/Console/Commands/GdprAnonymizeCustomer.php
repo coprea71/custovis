@@ -21,6 +21,10 @@ class GdprAnonymizeCustomer extends Command
 
         $this->info("{$count} ticket(s) anonymised.");
 
+        if ($gdpr->manualReview !== []) {
+            $this->warn('Bitte von Hand prüfen (früher zusammengeführt, Herkunft einzelner Nachrichten unbekannt): #'.implode(', #', $gdpr->manualReview));
+        }
+
         return self::SUCCESS;
     }
 }

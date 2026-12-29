@@ -6,6 +6,7 @@ use App\Core\Ai\AiProviderFactory;
 use App\Core\Ai\Support\AiBudgetService;
 use App\Core\Ai\Support\AiUsageLogger;
 use App\Core\Ai\Support\PiiRedactor;
+use App\Jobs\Middleware\ScrubDatabaseErrors;
 use App\Models\Ticket;
 use Illuminate\Queue\Middleware\RateLimited;
 
@@ -18,7 +19,7 @@ trait InteractsWithAi
     {
         $provider = app(AiProviderFactory::class)->providerNameFor($this->ticket->team, $this->aiUseCase());
 
-        return [new RateLimited("ai-{$provider}")];
+        return [new ScrubDatabaseErrors, new RateLimited("ai-{$provider}")];
     }
 
     abstract protected function aiUseCase(): string;

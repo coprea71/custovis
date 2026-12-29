@@ -20,7 +20,7 @@
         </div>
 
         <div class="border-t border-slatecalm-200 pt-4 space-y-2">
-            <p class="text-sm text-slate-600">Anonymisierung ersetzt Name, E-Mail, Telefonnummer und eingehende Nachrichten der Person, löscht deren Anhänge und kann nicht rückgängig gemacht werden. Tickets bleiben für Statistik und Audit erhalten.</p>
+            <p class="text-sm text-slate-600">Anonymisierung ersetzt Name, E-Mail, Telefonnummer, Ticket-Betreff und eingehende Nachrichten der Person, löscht deren Anhänge und Checklisten-Unterschriften und kann nicht rückgängig gemacht werden. Tickets bleiben für Statistik und Audit erhalten.</p>
             <label class="block text-sm">Kennung zur Bestätigung wiederholen
                 <input type="text" wire:model="confirmation" class="w-full mt-1 border border-slatecalm-200 rounded-xl px-3 py-2">
             </label>

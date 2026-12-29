@@ -12,6 +12,7 @@ use App\States\Appointment\AppointmentState;
 use App\States\Appointment\Cancelled;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -38,16 +39,20 @@ class FieldController extends Controller
     {
         $technician = $this->technician($request);
 
-        // Read before the appointments: an operation listed here is then surely part of them.
-        $processed = FieldSyncOperation::query()->where('technician_profile_id', $technician->id)
-            ->latest('id')->limit(200)->pluck('operation_uuid');
+        // One snapshot: processed operations and their effects match, so nothing shows twice or jumps back.
+        [$processed, $appointments] = DB::transaction(function () use ($technician) {
+            $processed = FieldSyncOperation::query()->where('technician_profile_id', $technician->id)
+                ->latest('id')->limit(200)->pluck('operation_uuid');
 
-        $appointments = $technician->appointments()
-            ->with(['ticket:id,subject,requester_name,requester_phone', 'checklists.items', 'delivery', 'partsUsed', 'signatures'])
-            ->whereNotState('state', Cancelled::class)
-            ->whereBetween('scheduled_start', [now()->startOfDay(), now()->addDays(self::DAYS_AHEAD)->endOfDay()])
-            ->orderBy('scheduled_start')
-            ->get();
+            $appointments = $technician->appointments()
+                ->with(['ticket:id,subject,requester_name,requester_phone', 'checklists.items', 'delivery', 'partsUsed', 'signatures'])
+                ->whereNotState('state', Cancelled::class)
+                ->whereBetween('scheduled_start', [now()->startOfDay(), now()->addDays(self::DAYS_AHEAD)->endOfDay()])
+                ->orderBy('scheduled_start')
+                ->get();
+
+            return [$processed, $appointments];
+        });
 
         return response()->json([
             'generated_at' => now()->toIso8601String(),

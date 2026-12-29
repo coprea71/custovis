@@ -13,7 +13,7 @@ Unter **Administration → Datenschutz** bearbeiten Sie Anfragen betroffener Per
 2. Tragen Sie unter **Kennung** die Kennung der Person ein.
 3. Wiederholen Sie die Kennung im Feld **Kennung zur Bestätigung wiederholen**.
 4. Klicken Sie auf **Anonymisieren** und bestätigen Sie.
-5. Name, E-Mail, Telefonnummer, Adresse, Rechnungsdaten, interne Notizen und die eingehenden Nachrichten der Person werden ersetzt bzw. geleert, ihre Anhänge gelöscht. Auch Dateien, die der Support an Antworten oder Notizen dieser Tickets gehängt hat, werden gelöscht; Lieferscheine bleiben als Nachweis erhalten. **Das lässt sich nicht rückgängig machen.**
+5. Name, E-Mail, Telefonnummer, Adresse, Rechnungsdaten, interne Notizen, die Betreffzeilen ihrer Tickets, Unterschriften aus Checklisten und die eingehenden Nachrichten der Person werden ersetzt bzw. geleert, ihre Anhänge gelöscht. Auch Dateien, die der Support an Antworten oder Notizen dieser Tickets gehängt hat, werden gelöscht; Lieferscheine samt Unterschrift des Empfängers bleiben als Nachweis erhalten. Wurden Tickets verschiedener Personen zusammengeführt, trifft die Anonymisierung nur diese Person. Bei Zusammenführungen aus früheren Versionen ist die Herkunft einzelner Nachrichten unbekannt; die betroffenen Ticketnummern werden dann zur Prüfung von Hand angezeigt. **Das lässt sich nicht rückgängig machen.**
 6. Ausgestellte Rechnungen bleiben unverändert erhalten. Für sie gilt die gesetzliche Aufbewahrungspflicht von 8 Jahren (§ 14b UStG), die Löschung ist daher nach Art. 17 Abs. 3 lit. b DSGVO ausgeschlossen.
 
 ## Aufbewahrungsfristen festlegen

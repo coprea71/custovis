@@ -2,12 +2,14 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Middleware\ScrubDatabaseErrors;
 use App\Models\WhatsappAccount;
 use App\Services\WhatsappImportService;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
-class ProcessWhatsappWebhookJob implements ShouldQueue
+class ProcessWhatsappWebhookJob implements ShouldBeEncrypted, ShouldQueue
 {
     use Queueable;
 
@@ -18,6 +20,12 @@ class ProcessWhatsappWebhookJob implements ShouldQueue
     public function __construct(public WhatsappAccount $account, public array $value, public array $message)
     {
         $this->onQueue('whatsapp');
+    }
+
+    /** @return array<int, object> */
+    public function middleware(): array
+    {
+        return [new ScrubDatabaseErrors];
     }
 
     public function handle(WhatsappImportService $importer): void

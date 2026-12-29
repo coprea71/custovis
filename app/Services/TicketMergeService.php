@@ -80,6 +80,8 @@ class TicketMergeService
             $attachment->update(['path' => $newPath]);
         }
 
+        // Remembered so that a data subject request only hits this person's messages.
+        $source->messages()->whereNull('original_ticket_id')->update(['original_ticket_id' => $source->id]);
         $source->messages()->update(['ticket_id' => $target->id]);
         $source->timeEntries()->update(['ticket_id' => $target->id]);
         $target->update(['tags' => array_values(array_unique([...($target->tags ?? []), ...($source->tags ?? [])])) ?: null]);

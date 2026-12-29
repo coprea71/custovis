@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Jobs\Middleware\ScrubDatabaseErrors;
 use App\Models\TicketMessage;
 use App\Services\WhatsappMessageSender;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -14,6 +15,12 @@ class SendWhatsappReplyJob implements ShouldQueue
     public function __construct(public TicketMessage $message)
     {
         $this->onQueue('whatsapp');
+    }
+
+    /** @return array<int, object> */
+    public function middleware(): array
+    {
+        return [new ScrubDatabaseErrors];
     }
 
     public function handle(WhatsappMessageSender $sender): void

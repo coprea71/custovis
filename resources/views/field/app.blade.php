@@ -1,6 +1,7 @@
 <x-layouts.app title="Techniker" :scripts="false">
     <x-slot:head>
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="user-id" content="{{ $technician->user_id }}">
         <meta name="theme-color" content="#3D5E50">
         <link rel="manifest" href="/field-manifest.webmanifest">
         @vite(['resources/js/field.js'])
