@@ -8,6 +8,10 @@ dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+### Sicherheit
+
+- `spomky-labs/cbor-php` sowie JavaScript-Pakete aus der Build-Umgebung (unter anderem Vite und Axios) aktualisiert.
+
 ## [0.19.0] - 2026-12-29
 
 ### Sicherheit
